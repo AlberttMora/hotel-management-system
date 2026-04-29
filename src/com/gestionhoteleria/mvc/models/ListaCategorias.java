@@ -31,7 +31,7 @@ public class ListaCategorias {
 	//GET DATA
 	public Object[][] getData(){
 	    
-	    Object[][] data = new Object[lista.size()][4];
+	    Object[][] data = new Object[lista.size()][3];
 	    
 	    int i = 0;
 	    
