@@ -10,7 +10,9 @@ import javax.swing.border.EmptyBorder;
 public class ViewPrincipal extends JFrame {
 
 	private JPanel contentPane;
-
+ 
+	//Jimena estuvo AQUÍ
+	
 	/**
 	 * Create the frame.
 	 */
