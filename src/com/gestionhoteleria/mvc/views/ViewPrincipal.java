@@ -11,7 +11,7 @@ public class ViewPrincipal extends JFrame {
 
 	private JPanel contentPane;
  
-	//Jimena estuvo AQUÍ
+	//Jimena de los Angeles estuvo AQUÍ
 	
 	/**
 	 * Create the frame.
