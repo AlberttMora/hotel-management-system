@@ -1,5 +1,52 @@
 package com.gestionhoteleria.mvc.models;
 
-public class ListaAlimentos {
+import java.util.ArrayList;
 
+public class ListaAlimentos {
+	private ArrayList<Alimento>lista;
+	private int contadorId;
+	
+	public ListaAlimentos() {
+		lista = new ArrayList<>();
+		contadorId = 1;
+	}
+	
+	//STORE
+	public void store(Alimento item) {
+		item.setId(contadorId++);
+		lista.add(item);
+	}
+	
+	//FIND
+	public Alimento find(int id) {
+		Alimento item = null;
+		for (Alimento a : lista) {
+			if(a.getId() == id) {
+				item = a;
+				break;
+			}
+		}
+		return item;
+	}
+	
+	//GET DATA
+	public Object[][] getData(){
+	    
+	    Object[][] data = new Object[lista.size()][3];
+	    
+	    int i = 0;
+	    
+	    for (Alimento item : lista) {
+	        data[i][0] = item.getId();
+	        data[i][1] = item.getNombre();
+	        data[i][2] = item.getPrecio();
+	        i++;
+	    }
+	    
+	    return data;
+	}
+	//GET ALL
+    public ArrayList<Alimento> getAll() {
+        return lista;
+    }
 }
