@@ -12,6 +12,11 @@ public class Categoria {
         this.alimentos = new ListaAlimentos();
     }
 
+	public Categoria(String nombre, ListaAlimentos alimentos) {
+		this.nombre = nombre;
+		this.alimentos = alimentos;
+	}
+
 	public int getId() {
 		return id;
 	}

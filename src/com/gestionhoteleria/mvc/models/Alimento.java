@@ -11,6 +11,11 @@ public class Alimento {
 		this.precio = precio;
 	}
 	
+	public Alimento(String nombre, double precio) {
+		this.nombre = nombre;
+		this.precio = precio;
+	}
+
 	public int getId() {
 		return id;
 	}
