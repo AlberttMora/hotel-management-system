@@ -1,5 +1,7 @@
 package com.gestionhoteleria.mvc.controllers;
 
-public class ControllerHotel {
+import com.gestionhoteleria.mvc.controllers.functions.Functions;
+
+public class ControllerHotel extends Functions {
 
 }

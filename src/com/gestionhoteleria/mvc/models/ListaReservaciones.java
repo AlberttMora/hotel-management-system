@@ -1,148 +1,166 @@
 package com.gestionhoteleria.mvc.models;
 
+import java.util.Date;
 import java.util.ArrayList;
 
 public class ListaReservaciones {
 
-	private ArrayList<Reservacion>lista;
-	private int contadorId;
+    private ArrayList<Reservacion> lista;
+    private int contadorId;
 
-	public ListaReservaciones() {
-		lista = new ArrayList<>();
-		contadorId = 1;
-	}
+    public ListaReservaciones() {
+        lista = new ArrayList<>();
+        contadorId = 1;
+    }
 
-	//STORE
-	public void store(Reservacion item) {
-		item.setId(contadorId++);
-		lista.add(item);
-	}
+    //STORE
+    public void store(Reservacion item) {
+        item.setId(contadorId++);
+        lista.add(item);
+    }
 
-	//FIND
-	public Reservacion find(int id) {
-		Reservacion item = null;
-		for (Reservacion r : lista) {
-			if(r.getId() == id) {
-				item = r;
-				break;
-			}
-		}
-		return item;
-	}
+    //FIND
+    public Reservacion find(int id) {
+        // [AM] - simplificado: eliminada variable intermedia, retorna directo
+        for (Reservacion r : lista) {
+            if (r.getId() == id) {
+                return r;
+            }
+        }
+        return null;
+    }
 
-	//DENTROY
-	public void destroy(int id) {
-		Reservacion item = find(id);
-		if(item != null) {
-			lista.remove(item);
-		}
-	}
+    //DESTROY
+    public void destroy(int id) {
+        Reservacion item = find(id);
+        if (item != null) {
+            lista.remove(item);
+        }
+    }
 
-	public Object[][] getData(){
+    public Object[][] getData() {
+        Object[][] data = new Object[lista.size()][7];
+        int i = 0;
+        for (Reservacion item : lista) {
+            data[i][0] = item.getId();
+            data[i][1] = item.getNombreCliente();
+            data[i][2] = item.getHabitacion().getNombre(); // [AM] - corregido: mostraba objeto, ahora muestra nombre
+            data[i][3] = item.getFechaEntrada();
+            data[i][4] = item.getFechaSalida();
+            data[i][5] = item.getCantPersonas();
+            data[i][6] = item.getCantNoches();             // [AM] - corregido: mostraba objeto alimentos, ahora muestra noches
+            i++;
+        }
+        return data;
+    }
 
-		Object[][] data = new Object[lista.size()][7];
+    // [AM] - agregado: columnas para la JTable
+    public String[] getColumns() {
+        return new String[]{"ID", "Cliente", "Habitación", "Entrada", "Salida", "Personas", "Noches"};
+    }
 
-		int i = 0;
+    // [AM] - agregado: retorna cantidad de reservaciones
+    public int getSize() {
+        return lista.size();
+    }
 
-		for (Reservacion item : lista) {
-			data[i][0] = item.getId();
-			data[i][1] = item.getHabitacion();
-			data[i][2] = item.getNombreCliente();
-			data[i][3] = item.getFechaEntrada();
-			data[i][4] = item.getFechaSalida();
-			data[i][5] = item.getCantPersonas();
-			data[i][6] = item.getAlimentos();
-			i++;
-		}
+    //GET ALL
+    public ArrayList<Reservacion> getAll() {
+        return lista;
+    }
 
-		return data;
-	}
+    // [AM] - agregado: metodo auxiliar para obtener el indice del valor maximo
+    private int getIndiceMayor(ArrayList<Integer> conteo) {
+        int maximo = -1;
+        int posicion = -1;
+        for (int j = 0; j < conteo.size(); j++) {
+            if (conteo.get(j) > maximo) {
+                maximo = conteo.get(j);
+                posicion = j;
+            }
+        }
+        return posicion;
+    }
 
-	//GET ALL
-	public ArrayList<Reservacion> getAll() {
-		return lista;
-	}
+  //TOP CLIENTES
+    public Object[][] topClientes(int n) {
+        ArrayList<String> clientes = new ArrayList<>();
+        ArrayList<Integer> conteo = new ArrayList<>();
 
-	//TOP CLIENTE
-	public ArrayList<String> topClientes(int n) {
+        for (Reservacion r : lista) {
+            String nombre = r.getNombreCliente();
+            int index = clientes.indexOf(nombre);
+            if (index == -1) {
+                clientes.add(nombre);
+                conteo.add(1);
+            } else {
+                conteo.set(index, conteo.get(index) + 1);
+            }
+        }
 
-		ArrayList<String> clientes = new ArrayList<>();
-		ArrayList<Integer> conteo = new ArrayList<>();
+        Object[][] resultado = new Object[Math.min(n, clientes.size())][2]; // [AM] Math.min para no crear mal el tamano
+        for (int i = 0; i < resultado.length; i++) {
+            int posicion = getIndiceMayor(conteo);
+            resultado[i][0] = clientes.get(posicion);
+            resultado[i][1] = conteo.get(posicion);
+            conteo.set(posicion, -1);
+        }
+        return resultado;
+    }
 
-		for (Reservacion r : lista) {
-			String nombre = r.getNombreCliente();
+  //TOP ALIMENTOS
+    public Object[][] topAlimentos(int n) {
+        ArrayList<String> alimentos = new ArrayList<>();
+        ArrayList<Integer> ids = new ArrayList<>();
+        ArrayList<Integer> conteo = new ArrayList<>();
 
-			int index = clientes.indexOf(nombre);
+        for (Reservacion r : lista) {
+            for (Alimento a : r.getAlimentos().getAll()) {
+                int index = alimentos.indexOf(a.getNombre());
+                if (index == -1) {
+                    alimentos.add(a.getNombre());
+                    ids.add(a.getId());
+                    conteo.add(1);
+                } else {
+                    conteo.set(index, conteo.get(index) + 1);
+                }
+            }
+        }
 
-			if (index == -1) {
-				clientes.add(nombre);
-				conteo.add(1);
-			} else {
-				conteo.set(index, conteo.get(index) + 1);
-			}
-		}
+        Object[][] resultado = new Object[Math.min(n, alimentos.size())][3]; 
+        for (int i = 0; i < resultado.length; i++) {
+            int posicion = getIndiceMayor(conteo);
+            resultado[i][0] = ids.get(posicion);
+            resultado[i][1] = alimentos.get(posicion);
+            resultado[i][2] = conteo.get(posicion);
+            conteo.set(posicion, -1);
+        }
+        return resultado;
+    }
+    
+  //VENTAS POR RANGO
+    public Object[] ventasPorRango(Date inicio, Date fin) {
+        int totalReservaciones = 0;
+        double totalHospedaje = 0;
+        double totalAlimentos = 0;
 
-		ArrayList<String> resultado = new ArrayList<>();
+        for (Reservacion r : lista) {
+            if (!r.getFechaEntrada().before(inicio) && !r.getFechaEntrada().after(fin)) {
+                totalReservaciones++;
+                totalHospedaje += r.getCantPersonas() * r.getHabitacion().getTarifa() * r.getCantNoches();
+                totalAlimentos += calcularTotalAlimentos(r);
+            }
+        }
 
-		for (int i = 0; i < n; i++) {
-			int maximo = -1;
-			int posicion = -1;
+        return new Object[]{totalReservaciones, totalHospedaje, totalAlimentos};
+    }
 
-			for (int j = 0; j < conteo.size(); j++) {
-				if (conteo.get(j) > maximo) {
-					maximo = conteo.get(j);
-					maximo = j;
-				}
-			}
-
-			if (posicion != -1) {
-				resultado.add(clientes.get(posicion));
-				conteo.set(posicion, -1);
-			}
-		}
-
-		return resultado;
-	}
-	//TOP ALIMENTOS
-	public ArrayList<String> topAlimentos(int n) {
-
-		ArrayList<String> alimentos = new ArrayList<>();
-		ArrayList<Integer> conteo = new ArrayList<>();
-
-		for (Reservacion r : lista) {
-			for (Alimento a : r.getAlimentos().getAll()) {
-
-				String nombre = a.getNombre();
-				int index = alimentos.indexOf(nombre);
-
-				if (index == -1) {
-					alimentos.add(nombre);
-					conteo.add(1);
-				} else {
-					conteo.set(index, conteo.get(index) + 1);
-				}
-			}
-		}
-
-		ArrayList<String> resultado = new ArrayList<>();
-
-		for (int i = 0; i < n; i++) {
-			int maximo = -1;
-			int posicion = -1;
-
-			for (int j = 0; j < conteo.size(); j++) {
-				if (conteo.get(j) > maximo) {
-					maximo = conteo.get(j);
-					posicion = j;
-				}
-			}
-
-			if (posicion != -1) {
-				resultado.add(alimentos.get(posicion));
-				conteo.set(posicion, -1);
-			}
-		}
-
-		return resultado;
-	}
+    // [AM] - agregado: auxiliar para calcular el total de alimentos de una reservacion
+    private double calcularTotalAlimentos(Reservacion r) {
+        double total = 0;
+        for (Alimento a : r.getAlimentos().getAll()) {
+            total += a.getPrecio();
+        }
+        return total;
+    }
 }
