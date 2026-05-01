@@ -12,9 +12,9 @@ public class Categoria {
         this.alimentos = new ListaAlimentos();
     }
 
-	public Categoria(String nombre, ListaAlimentos alimentos) {
+	public Categoria(String nombre) {
 		this.nombre = nombre;
-		this.alimentos = alimentos;
+		this.alimentos = new ListaAlimentos(); //[AM] se inicializó desde aquí
 	}
 
 	public int getId() {
