@@ -297,5 +297,7 @@ public class AlimentosReservacion extends JPanel {
     public JButton getBtnReportes() { 
     	return btnReportes; 
     	}
+    
+    ///HOLAAAAAAAAAAAAAA
 
 }
