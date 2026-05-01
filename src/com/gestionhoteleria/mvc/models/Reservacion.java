@@ -13,24 +13,24 @@ public class Reservacion {
 	private ListaAlimentos alimentos;
 
 	public Reservacion(int id, Habitacion habitacion, String nombreCliente, Date fechaEntrada, Date fechaSalida,
-			int cantPersonas, ListaAlimentos alimentos) {
+			int cantPersonas) { //[AM] ya no recibe la lista, se inicializa
 		this.id = id;
 		this.habitacion = habitacion;
 		this.nombreCliente = nombreCliente;
 		this.fechaEntrada = fechaEntrada;
 		this.fechaSalida = fechaSalida;
 		this.cantPersonas = cantPersonas;
-		this.alimentos = alimentos;
+		this.alimentos = new ListaAlimentos();
 	}
 
 	public Reservacion(Habitacion habitacion, String nombreCliente, Date fechaEntrada, Date fechaSalida,
-			int cantPersonas, ListaAlimentos alimentos) {
+			int cantPersonas) {
 		this.habitacion = habitacion;
 		this.nombreCliente = nombreCliente;
 		this.fechaEntrada = fechaEntrada;
 		this.fechaSalida = fechaSalida;
 		this.cantPersonas = cantPersonas;
-		this.alimentos = alimentos;
+		this.alimentos = new ListaAlimentos();
 	}
 
 

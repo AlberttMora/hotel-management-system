@@ -58,6 +58,16 @@ public class ListaReservaciones {
     public String[] getColumns() {
         return new String[]{"ID", "Cliente", "Habitación", "Entrada", "Salida", "Personas", "Noches"};
     }
+    
+    // Retorna las columnas para el reporte de clientes frecuentes
+    public String[] getColumnsClientes() {
+        return new String[]{"Cliente", "Reservaciones"};
+    }
+
+    // Retorna las columnas para el reporte de alimentos mas consumidos
+    public String[] getColumnsAlimentos() {
+        return new String[]{"ID", "Alimento", "Cantidad"};
+    }
 
     // [AM] - agregado: retorna cantidad de reservaciones
     public int getSize() {
@@ -162,5 +172,17 @@ public class ListaReservaciones {
             total += a.getPrecio();
         }
         return total;
+    }
+    
+    // [AM] - agregado: verifica si una habitacion esta disponible en el rango de fechas dado
+    public boolean estaDisponible(Habitacion habitacion, Date fechaEntrada, Date fechaSalida) {
+        for (Reservacion r : lista) {
+            if (r.getHabitacion().getId() == habitacion.getId()) {
+                if (!fechaEntrada.after(r.getFechaSalida()) && !fechaSalida.before(r.getFechaEntrada())) {
+                    return false;
+                }
+            }
+        }
+        return true;
     }
 }
