@@ -29,6 +29,15 @@ public class ListaAlimentos {
 		return item;
 	}
 	
+	//[AM] - agregado: Para poder eliminar alimentos 
+	// Elimina un alimento por ID
+	public void destroy(int id) {
+	    Alimento item = find(id);
+	    if (item != null) {
+	        lista.remove(item);
+	    }
+	}
+	
 	//GET DATA
 	public Object[][] getData(){
 	    
@@ -45,6 +54,12 @@ public class ListaAlimentos {
 	    
 	    return data;
 	}
+	
+	  // [AM] - agregado: columnas para la JTable
+    public String[] getColumns() {
+        return new String[]{"ID", "Alimento", "Precio"};
+    }
+    
 	//GET ALL
     public ArrayList<Alimento> getAll() {
         return lista;
