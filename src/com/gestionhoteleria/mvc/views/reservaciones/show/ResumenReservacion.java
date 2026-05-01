@@ -6,13 +6,19 @@ import java.awt.Dimension;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JTable;
+import javax.swing.SwingConstants;
 import javax.swing.JScrollPane;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.EtchedBorder;
+import javax.swing.border.LineBorder;
+
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
@@ -20,11 +26,10 @@ import java.awt.GridLayout;
 public class ResumenReservacion extends JPanel {
 	
 	private static final long serialVersionUID = 1L;
-
-	private JButton btnNuevaReserva;
-	private JButton btnReservaciones;
-	private JButton btnReportes;
-
+	
+	private JButton btnEditar;
+    private JButton btnAlimentos;
+	
 	private JLabel lblId;
 	private JLabel lblCliente;
 	private JLabel lblHabitacion;
@@ -47,117 +52,115 @@ public class ResumenReservacion extends JPanel {
 	 * Create the panel.
 	 */
 	public ResumenReservacion() {
-		setLayout(new BorderLayout(0, 0));
-		
-		JPanel panel_1 = new JPanel();
-		panel_1.setPreferredSize(new Dimension(150, 50));
-		panel_1.setBackground(new Color(80, 80, 80));
-		panel_1.setLayout(new BorderLayout(0, 0));
-		panel_1.setBorder(new EmptyBorder(8, 12, 8, 12));
-		add(panel_1, BorderLayout.NORTH);
+		setBackground(Color.WHITE);
+        setLayout(new BorderLayout(0, 0));
 
-		JLabel lblTitulo = new JLabel("Hotel La Crika de Martha - Ver Reservación");
-		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 14));
-		lblTitulo.setForeground(Color.WHITE);
-		panel_1.add(lblTitulo, BorderLayout.WEST);
+        JPanel panelPrincipal = new JPanel(new BorderLayout(30, 20));
+        panelPrincipal.setBackground(Color.WHITE);
+        panelPrincipal.setBorder(new EmptyBorder(20, 30, 20, 30));
+        add(panelPrincipal, BorderLayout.CENTER);
 
-		JPanel panel = new JPanel();
-		panel.setPreferredSize(new Dimension(150, 10));
-		panel.setBackground(new Color(200, 200, 200));
-		panel.setLayout(new FlowLayout(FlowLayout.CENTER, 5, 10));
-		add(panel, BorderLayout.WEST);
+        // ====================== PANEL SUPERIOR ======================
+        JPanel panelSuperior = new JPanel(new GridLayout(1, 2, 30, 0));
+        panelSuperior.setOpaque(false);
+        panelPrincipal.add(panelSuperior, BorderLayout.CENTER);
 
-		btnNuevaReserva = new JButton("Nueva Reservación");
-		btnNuevaReserva.setPreferredSize(new Dimension(130, 30));
-		panel.add(btnNuevaReserva);
+        // ====================== PANEL IZQUIERDO - Datos ======================
+        JPanel panelDatos = new JPanel(new BorderLayout());
+        panelDatos.setBorder(new LineBorder(new Color(180, 180, 180)));
+        panelDatos.setBackground(Color.WHITE);
+        panelSuperior.add(panelDatos);
 
-		btnReservaciones = new JButton("Reservaciones");
-		btnReservaciones.setPreferredSize(new Dimension(130, 30));
-		panel.add(btnReservaciones);
+        JPanel panelDatosInterior = new JPanel();
+        panelDatosInterior.setLayout(new BoxLayout(panelDatosInterior, BoxLayout.Y_AXIS));
+        panelDatosInterior.setBorder(new EmptyBorder(25, 30, 25, 30));
+        panelDatosInterior.setBackground(Color.WHITE);
 
-		btnReportes = new JButton("Reportes");
-		btnReportes.setPreferredSize(new Dimension(130, 30));
-		panel.add(btnReportes);
+        JLabel lblTituloDatos = new JLabel("Datos de la Reservación");
+        lblTituloDatos.setFont(new Font("Tahoma", Font.BOLD, 18));
+        lblTituloDatos.setAlignmentX(Component.LEFT_ALIGNMENT);
+        panelDatosInterior.add(lblTituloDatos);
+        panelDatosInterior.add(Box.createVerticalStrut(20));
 
-		JPanel panel_2 = new JPanel();
-		panel_2.setBackground(new Color(220, 220, 220));
-		panel_2.setLayout(new BorderLayout(10, 10));
-		panel_2.setBorder(new EmptyBorder(10, 10, 10, 10));
-		add(panel_2, BorderLayout.CENTER);
+        lblId = new JLabel("ID: ");
+        lblCliente = new JLabel("Cliente: ");
+        lblHabitacion = new JLabel("Habitación: ");
+        lblCapacidad = new JLabel("Capacidad Máxima: ");
+        lblTarifa = new JLabel("Tarifa por persona por noche: ");
+        lblEntrada = new JLabel("Fecha de Entrada: ");
+        lblSalida = new JLabel("Fecha de Salida: ");
 
-		JPanel panel_3 = new JPanel();
-		panel_3.setBackground(Color.WHITE);
-		panel_3.setBorder(new TitledBorder(new EtchedBorder(), "Datos de la Reservación"));
-		panel_3.setPreferredSize(new Dimension(250, 10));
-		panel_3.setLayout(new GridLayout(7, 1, 0, 5));
-		panel_2.add(panel_3, BorderLayout.WEST);
+        JLabel[] labelsDatos = {lblId, lblCliente, lblHabitacion, lblCapacidad, lblTarifa, lblEntrada, lblSalida};
+        for (JLabel lbl : labelsDatos) {
+            lbl.setFont(new Font("Tahoma", Font.BOLD, 14));
+            lbl.setAlignmentX(Component.LEFT_ALIGNMENT);
+            panelDatosInterior.add(lbl);
+            panelDatosInterior.add(Box.createVerticalStrut(8));
+        }
 
-		lblId = new JLabel("ID:");
-		panel_3.add(lblId);
+        panelDatos.add(panelDatosInterior, BorderLayout.CENTER);
 
-		lblCliente = new JLabel("Cliente:");
-		panel_3.add(lblCliente);
+        // Botón Editar
+        btnEditar = new JButton("Editar");
+        btnEditar.setPreferredSize(new Dimension(100, 35));
+        JPanel panelBtnEditar = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        panelBtnEditar.setBackground(Color.WHITE);
+        panelBtnEditar.add(btnEditar);
+        panelDatos.add(panelBtnEditar, BorderLayout.SOUTH);
 
-		lblHabitacion = new JLabel("Habitación:");
-		panel_3.add(lblHabitacion);
+        // ====================== PANEL DERECHO - Alimentos ======================
+        JPanel panelAlimentos = new JPanel(new BorderLayout());
+        panelAlimentos.setBorder(new LineBorder(new Color(180, 180, 180)));
+        panelAlimentos.setBackground(Color.WHITE);
+        panelSuperior.add(panelAlimentos);
 
-		lblCapacidad = new JLabel("Capacidad:");
-		panel_3.add(lblCapacidad);
+        // Tabla
+        JPanel panelTabla = new JPanel(new BorderLayout());
+        panelTabla.setBorder(new EmptyBorder(10, 20, 10, 20));
+        panelTabla.setBackground(Color.WHITE);
 
-		lblTarifa = new JLabel("Tarifa:");
-		panel_3.add(lblTarifa);
+        modeloTabla = new DefaultTableModel(
+            new Object[][] {},
+            new String[] { "ID", "Producto", "Cantidad", "Subtotal" }
+        );
 
-		lblEntrada = new JLabel("Entrada:");
-		panel_3.add(lblEntrada);
+        tableAlimentos = new JTable(modeloTabla);
+        tableAlimentos.setRowHeight(26);
+        panelTabla.add(new JScrollPane(tableAlimentos), BorderLayout.CENTER);
 
-		lblSalida = new JLabel("Salida:");
-		panel_3.add(lblSalida);
+        panelAlimentos.add(panelTabla, BorderLayout.CENTER);
 
-		JPanel panel_4 = new JPanel();
-		panel_4.setLayout(new BorderLayout(10, 10));
-		panel_2.add(panel_4, BorderLayout.CENTER);
+        // Botón Alimentos
+        btnAlimentos = new JButton("Alimentos");
+        btnAlimentos.setPreferredSize(new Dimension(120, 35));
+        JPanel panelBtnAlimentos = new JPanel(new FlowLayout(FlowLayout.CENTER));
+        panelBtnAlimentos.setBackground(Color.WHITE);
+        panelBtnAlimentos.add(btnAlimentos);
+        panelAlimentos.add(panelBtnAlimentos, BorderLayout.SOUTH);
 
-		JPanel panel_tabla = new JPanel();
-		panel_tabla.setBackground(Color.WHITE);
-		panel_tabla.setBorder(new TitledBorder(new EtchedBorder(), "Alimentos"));
-		panel_tabla.setLayout(new BorderLayout());
+        // ====================== PANEL INFERIOR - Resumen ======================
+        JPanel panelResumen = new JPanel();
+        panelResumen.setBackground(Color.WHITE);
+        panelResumen.setBorder(new LineBorder(new Color(180, 180, 180)));
+        panelResumen.setLayout(new GridLayout(6, 1, 0, 8));
+        panelResumen.setBorder(new CompoundBorder(new EmptyBorder(15, 30, 20, 30), new LineBorder(new Color(180, 180, 180))));
 
-		modeloTabla = new DefaultTableModel(
-				new Object[][] {},
-				new String[] { "ID", "Producto", "Cantidad", "Subtotal" });
+        lblPersonas = new JLabel("Cantidad de Personas: ");
+        lblNoches = new JLabel("Cantidad de Noches: ");
+        lblCostoNoche = new JLabel("Costo por Noche: ");
+        lblTotalHospedaje = new JLabel("Costo Total Hospedaje: ");
+        lblTotalAlimentos = new JLabel("Costo Total Alimentos: ");
+        lblTotalFinal = new JLabel("Total: ");
 
-		tableAlimentos = new JTable(modeloTabla);
-		panel_tabla.add(new JScrollPane(tableAlimentos), BorderLayout.CENTER);
+        JLabel[] resumenLabels = {lblPersonas, lblNoches, lblCostoNoche, lblTotalHospedaje, lblTotalAlimentos, lblTotalFinal};
+        for (JLabel lbl : resumenLabels) {
+            lbl.setFont(new Font("Tahoma", Font.BOLD, 14));
+            panelResumen.add(lbl);
+        }
 
-		panel_4.add(panel_tabla, BorderLayout.CENTER);
-
-		JPanel panel_5 = new JPanel();
-		panel_5.setBackground(Color.WHITE);
-		panel_5.setBorder(new TitledBorder(new EtchedBorder(), "Resumen"));
-		panel_5.setLayout(new GridLayout(6, 1, 0, 5));
-
-		lblPersonas = new JLabel("Cantidad de Personas:");
-		panel_5.add(lblPersonas);
-
-		lblNoches = new JLabel("Cantidad de Noches:");
-		panel_5.add(lblNoches);
-
-		lblCostoNoche = new JLabel("Costo por Noche:");
-		panel_5.add(lblCostoNoche);
-
-		lblTotalHospedaje = new JLabel("Total Hospedaje:");
-		panel_5.add(lblTotalHospedaje);
-
-		lblTotalAlimentos = new JLabel("Total Alimentos:");
-		panel_5.add(lblTotalAlimentos);
-
-		lblTotalFinal = new JLabel("TOTAL:");
-		lblTotalFinal.setFont(new Font("Tahoma", Font.BOLD, 16));
-		panel_5.add(lblTotalFinal);
-
-		panel_4.add(panel_5, BorderLayout.SOUTH);
-	}
-
+        panelPrincipal.add(panelResumen, BorderLayout.SOUTH);
+    }
+	
 	public void setId(String val) { 
 		lblId.setText("ID: " + val); 
 		}
@@ -217,17 +220,4 @@ public class ResumenReservacion extends JPanel {
 	public DefaultTableModel getModeloTabla() { 
 		return modeloTabla; 
 		}
-
-	public JButton getBtnNuevaReserva() { 
-		return btnNuevaReserva; 
-		}
-	
-	public JButton getBtnReservaciones() { 
-		return btnReservaciones; 
-		}
-	
-	public JButton getBtnReportes() { 
-		return btnReportes; 
-		}
-
 }
