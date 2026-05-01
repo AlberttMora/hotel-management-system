@@ -124,7 +124,7 @@ public class ResumenReservacion extends JPanel {
 
 		modeloTabla = new DefaultTableModel(
 				new Object[][] {},
-				new String[] { "ID", "Producto", "Cant.", "Subtotal" });
+				new String[] { "ID", "Producto", "Cantidad", "Subtotal" });
 
 		tableAlimentos = new JTable(modeloTabla);
 		panel_tabla.add(new JScrollPane(tableAlimentos), BorderLayout.CENTER);
