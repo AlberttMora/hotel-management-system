@@ -13,18 +13,20 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.JButton;
 import javax.swing.JTabbedPane;
 import javax.swing.JTable;
+import java.awt.Dimension;
+import javax.swing.SwingConstants;
+import javax.swing.border.EmptyBorder;
 
 public class Index extends JPanel {
-	private JTextField textBuscar;
-	private JLabel lblBuscar;
-	private JButton btnBuscar;
 	private JButton btnNuevo;
-	private JButton btnEditar;
+	private JButton btnVer;
 	private JButton btnEliminar;
 	private JScrollPane scrollPane;
 	public JTable table;
 	public DefaultTableModel modelo;
 	private JButton btnAlimentos;
+	private JLabel lblBuscar;
+	private JTextField tfBuscar;
 	
 	/**
 	 * Create the panel.
@@ -33,30 +35,30 @@ public class Index extends JPanel {
 		setLayout(new BorderLayout(0, 0));
         setBackground(Color.WHITE);
 
-        JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 12));
+        JPanel panel = new JPanel();
+        panel.setBorder(new EmptyBorder(8, 10, 8, 10));
+        panel.setPreferredSize(new Dimension(10, 40));
         add(panel, BorderLayout.NORTH);
-
+        panel.setLayout(new BorderLayout(10, 0));
+        
         lblBuscar = new JLabel("Buscar");
-        textBuscar = new JTextField();
-        textBuscar.setColumns(25);
-
-        btnBuscar = new JButton("Buscar");
-
-        panel.add(lblBuscar);
-        panel.add(textBuscar);
-        panel.add(btnBuscar);
+        panel.add(lblBuscar, BorderLayout.WEST);
+        
+        tfBuscar = new JTextField();
+        panel.add(tfBuscar, BorderLayout.CENTER);
+        tfBuscar.setColumns(10);
 
         JPanel panel_1 = new JPanel();
         panel_1.setLayout(new FlowLayout(FlowLayout.CENTER, 12, 12));
         add(panel_1, BorderLayout.SOUTH);
 
         btnNuevo = new JButton("Nuevo");
-        btnEditar = new JButton("Editar");     
+        btnVer = new JButton("Ver");     
         btnEliminar = new JButton("Eliminar");
         btnAlimentos = new JButton("Alimentos");
 
         panel_1.add(btnNuevo);
-        panel_1.add(btnEditar);
+        panel_1.add(btnVer);
         panel_1.add(btnEliminar);
         panel_1.add(btnAlimentos);
 
@@ -76,11 +78,11 @@ public class Index extends JPanel {
         scrollPane.setViewportView(table);
 	}
 	
-	public JTextField getTextBuscar() { 
-		return textBuscar; 
-		}
-	
-    public JTable getTable() { 
+    public JTextField getTfBuscar() {
+		return tfBuscar;
+	}
+
+	public JTable getTable() { 
     	return table; 
     	}
     
@@ -88,16 +90,12 @@ public class Index extends JPanel {
     	return modelo; 
     	}
     
-    public JButton getBtnBuscar() { 
-    	return btnBuscar; 
-    	}
-    
     public JButton getBtnNuevo() { 
     	return btnNuevo; 
     	}
     
-    public JButton getBtnEditar() { 
-    	return btnEditar; 
+    public JButton getBtnVer() { 
+    	return btnVer; 
     	}
     
     public JButton getBtnEliminar() { 
