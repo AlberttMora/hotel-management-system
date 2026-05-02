@@ -91,9 +91,11 @@ public class ControllerHotel extends Functions {
 
 		// Reservaciones sin alimentos
 		Reservacion r1 = new Reservacion(habitaciones.find(1), "Juan Perez", fecha(2025, 1, 1), fecha(2025, 1, 5), 3);
-		Reservacion r2 = new Reservacion(habitaciones.find(2), "Maria Lopez", fecha(2025, 1, 10), fecha(2025, 1, 12), 2);
+		Reservacion r2 = new Reservacion(habitaciones.find(2), "Maria Lopez", fecha(2025, 1, 10), fecha(2025, 1, 12),
+				2);
 		Reservacion r3 = new Reservacion(habitaciones.find(3), "Juan Perez", fecha(2025, 2, 1), fecha(2025, 2, 4), 4);
-		Reservacion r4 = new Reservacion(habitaciones.find(4), "Carlos Mora", fecha(2025, 2, 10), fecha(2025, 2, 13), 2);
+		Reservacion r4 = new Reservacion(habitaciones.find(4), "Carlos Mora", fecha(2025, 2, 10), fecha(2025, 2, 13),
+				2);
 		Reservacion r5 = new Reservacion(habitaciones.find(1), "Ana Jimenez", fecha(2025, 3, 1), fecha(2025, 3, 3), 5);
 
 		// Reservaciones con alimentos
@@ -106,7 +108,8 @@ public class ControllerHotel extends Functions {
 		r7.getAlimentos().store(new Alimento("Cerveza", 2000));
 		r7.getAlimentos().store(new Alimento("Tres leches", 2500));
 
-		Reservacion r8 = new Reservacion(habitaciones.find(4), "Carlos Mora", fecha(2025, 4, 10), fecha(2025, 4, 12), 3);
+		Reservacion r8 = new Reservacion(habitaciones.find(4), "Carlos Mora", fecha(2025, 4, 10), fecha(2025, 4, 12),
+				3);
 		r8.getAlimentos().store(new Alimento("Hamburguesa con papas", 3500));
 		r8.getAlimentos().store(new Alimento("Refresco gaseoso", 1500));
 
@@ -115,7 +118,8 @@ public class ControllerHotel extends Functions {
 		r9.getAlimentos().store(new Alimento("Cerveza", 2000));
 		r9.getAlimentos().store(new Alimento("Flan de coco", 2000));
 
-		Reservacion r10 = new Reservacion(habitaciones.find(2), "Ana Jimenez", fecha(2025, 5, 10), fecha(2025, 5, 13), 2);
+		Reservacion r10 = new Reservacion(habitaciones.find(2), "Ana Jimenez", fecha(2025, 5, 10), fecha(2025, 5, 13),
+				2);
 		r10.getAlimentos().store(new Alimento("Rice and Beans", 4500));
 		r10.getAlimentos().store(new Alimento("Cafe", 800));
 
@@ -155,8 +159,14 @@ public class ControllerHotel extends Functions {
 			public void keyReleased(KeyEvent e) {
 				buscar(index.getTable(), index.getTfBuscar().getText(), 1, 2);
 			}
-			@Override public void keyTyped(KeyEvent e) {}
-			@Override public void keyPressed(KeyEvent e) {}
+
+			@Override
+			public void keyTyped(KeyEvent e) {
+			}
+
+			@Override
+			public void keyPressed(KeyEvent e) {
+			}
 		});
 
 		// Create
@@ -166,9 +176,18 @@ public class ControllerHotel extends Functions {
 		create.getDtFechaEntrada().addPropertyChangeListener("date", e -> actualizarResumenCreate());
 		create.getDtFechaSalida().addPropertyChangeListener("date", e -> actualizarResumenCreate());
 		create.getTxtPersonas().addKeyListener(new KeyListener() {
-		    @Override public void keyReleased(KeyEvent e) { actualizarResumenCreate(); }
-		    @Override public void keyTyped(KeyEvent e) {}
-		    @Override public void keyPressed(KeyEvent e) {}
+			@Override
+			public void keyReleased(KeyEvent e) {
+				actualizarResumenCreate();
+			}
+
+			@Override
+			public void keyTyped(KeyEvent e) {
+			}
+
+			@Override
+			public void keyPressed(KeyEvent e) {
+			}
 		});
 		// AlimentosReservacion
 		alimentosReservacion.getBtnAgregar().addActionListener(e -> agregarAlimento());
@@ -182,7 +201,8 @@ public class ControllerHotel extends Functions {
 
 	// Muestra el listado de reservaciones
 	public void index() {
-		
+		index.getModelo().setDataVector(reservaciones.getData(), reservaciones.getColumns());
+		view.setContenido(index, "Hotel La Cricka de Martha - Reservaciones");
 	}
 
 	// Muestra el formulario de nueva reservacion
@@ -196,7 +216,45 @@ public class ControllerHotel extends Functions {
 
 	// Muestra el resumen de una reservacion seleccionada
 	public void show() {
+		int id = getSelectedID(index.getTable());
+		if (id < 0) {
+			view.mostrarMensaje("Seleccione una reservacion");
+			return;
+		}
+		reservacionActiva = reservaciones.find(id);
 
+		// Datos generales
+		resumenReservacion.setId(String.valueOf(reservacionActiva.getId()));
+		resumenReservacion.setCliente(reservacionActiva.getNombreCliente());
+		resumenReservacion.setHabitacion(reservacionActiva.getHabitacion().getNombre());
+		resumenReservacion.setCapacidad(String.valueOf(reservacionActiva.getHabitacion().getCapacidad()));
+		resumenReservacion.setTarifa(String.valueOf(reservacionActiva.getHabitacion().getTarifa()));
+		resumenReservacion.setEntrada(reservacionActiva.getFechaEntrada().toString());
+		resumenReservacion.setSalida(reservacionActiva.getFechaSalida().toString());
+
+		// Calculos
+		int personas = reservacionActiva.getCantPersonas();
+		int noches = reservacionActiva.getCantNoches();
+		double tarifa = reservacionActiva.getHabitacion().getTarifa();
+		double totalHospedaje = personas * tarifa * noches;
+
+		double totalAlimentos = 0;
+		for (Alimento a : reservacionActiva.getAlimentos().getAll()) {
+			totalAlimentos += a.getPrecio();
+		}
+
+		resumenReservacion.setPersonas(String.valueOf(personas));
+		resumenReservacion.setNoches(String.valueOf(noches));
+		resumenReservacion.setCostoNoche(String.valueOf(tarifa));
+		resumenReservacion.setTotalHospedaje(String.valueOf(totalHospedaje));
+		resumenReservacion.setTotalAlimentos(String.valueOf(totalAlimentos));
+		resumenReservacion.setTotalFinal(String.valueOf(totalHospedaje + totalAlimentos));
+
+		// Tabla de alimentos
+		resumenReservacion.getModeloTabla().setDataVector(reservacionActiva.getAlimentos().getData(),
+				reservacionActiva.getAlimentos().getColumns());
+
+		view.setContenido(resumenReservacion, "Hotel La Cricka de Martha - Resumen");
 	}
 
 	// Carga los datos de la reservacion activa en la vista de alimentos
@@ -214,10 +272,8 @@ public class ControllerHotel extends Functions {
 			alimentosReservacion.getCbCategoria().addItem(c.getNombre());
 		}
 
-		alimentosReservacion.getModeloTabla().setDataVector(
-			reservacionActiva.getAlimentos().getData(),
-			reservacionActiva.getAlimentos().getColumns()
-		);
+		alimentosReservacion.getModeloTabla().setDataVector(reservacionActiva.getAlimentos().getData(),
+				reservacionActiva.getAlimentos().getColumns());
 		actualizarTotalAlimentos();
 	}
 
@@ -235,7 +291,31 @@ public class ControllerHotel extends Functions {
 
 	// Carga y muestra los reportes
 	public void reportes() {
-		
+		// Top 3 clientes frecuentes
+		reportes.getTableClientes().setModel(new javax.swing.table.DefaultTableModel(reservaciones.topClientes(3),
+				reservaciones.getColumnsClientes()));
+
+		// Top 3 alimentos mas consumidos
+		reportes.getTableAlimentos().setModel(new javax.swing.table.DefaultTableModel(reservaciones.topAlimentos(3),
+				reservaciones.getColumnsAlimentos()));
+
+		// Ventas por rango de fechas
+		Date inicio = reportes.getDtFechaInicio().getDate();
+		Date fin = reportes.getDtFechaFin().getDate();
+
+		if (inicio != null && fin != null) {
+			Object[] ventas = reservaciones.ventasPorRango(inicio, fin);
+			int totalReservaciones = (int) ventas[0];
+			double totalHospedaje = (double) ventas[1];
+			double totalAlimentos = (double) ventas[2];
+			double totalFinal = totalHospedaje + totalAlimentos;
+
+			reportes.getLblTotalHospedaje().setText(String.valueOf(totalReservaciones));
+			reportes.getLblTotalReservas().setText(String.format("%.2f", totalHospedaje));
+			reportes.getLblTotalAli().setText(String.format("%.2f", totalAlimentos));
+			reportes.getLblTotalFinal().setText(String.format("%.2f", totalFinal));
+		}
+		view.setContenido(reportes, "Hotel La Cricka de Martha - Reportes");
 	}
 
 	// Elimina la reservacion seleccionada
@@ -250,7 +330,8 @@ public class ControllerHotel extends Functions {
 	}
 
 	// Valida los datos del formulario de nueva reservacion
-	private boolean validarGuardar(String cliente, Date fechaEntrada, Date fechaSalida, int personas, Habitacion habitacion) {
+	private boolean validarGuardar(String cliente, Date fechaEntrada, Date fechaSalida, int personas,
+			Habitacion habitacion) {
 		if (cliente.isEmpty()) {
 			view.mostrarMensaje("Debe ingresar un cliente");
 			return false;
@@ -287,7 +368,8 @@ public class ControllerHotel extends Functions {
 		Date fechaSalida = create.getDtFechaSalida().getDate();
 		try {
 			int personas = Integer.parseInt(create.getTxtPersonas().getText().trim());
-			if (!validarGuardar(cliente, fechaEntrada, fechaSalida, personas, habitacion)) return;
+			if (!validarGuardar(cliente, fechaEntrada, fechaSalida, personas, habitacion))
+				return;
 			reservaciones.store(new Reservacion(habitacion, cliente, fechaEntrada, fechaSalida, personas));
 			index();
 		} catch (NumberFormatException e) {
@@ -305,7 +387,6 @@ public class ControllerHotel extends Functions {
 	}
 
 	// Agrega un alimento a la reservacion activa
-	// Corregido (C-2 / L-4): null-check de categoria antes de usarla
 	public void agregarAlimento() {
 		String nombreCategoria = (String) alimentosReservacion.getCbCategoria().getSelectedItem();
 		if (nombreCategoria == null) {
@@ -349,15 +430,14 @@ public class ControllerHotel extends Functions {
 			reservacionActiva.getAlimentos().store(new Alimento(alimento.getNombre(), alimento.getPrecio()));
 		}
 
-		alimentosReservacion.getModeloTabla().setDataVector(
-			reservacionActiva.getAlimentos().getData(),
-			reservacionActiva.getAlimentos().getColumns()
-		);
+		alimentosReservacion.getModeloTabla().setDataVector(reservacionActiva.getAlimentos().getData(),
+				reservacionActiva.getAlimentos().getColumns());
 		actualizarTotalAlimentos();
 	}
 
 	// Elimina un alimento de la reservacion activa
-	// Corregido (L-4): elimina por la fila seleccionada en la tabla, no por el combo
+	// elimina por la fila seleccionada en la tabla, no por el
+	// combo
 	public void eliminarAlimento() {
 		int filaVista = alimentosReservacion.getTableAlimentos().getSelectedRow();
 		if (filaVista < 0) {
@@ -370,43 +450,47 @@ public class ControllerHotel extends Functions {
 
 		reservacionActiva.getAlimentos().destroy(idAlimento);
 
-		alimentosReservacion.getModeloTabla().setDataVector(
-			reservacionActiva.getAlimentos().getData(),
-			reservacionActiva.getAlimentos().getColumns()
-		);
+		alimentosReservacion.getModeloTabla().setDataVector(reservacionActiva.getAlimentos().getData(),
+				reservacionActiva.getAlimentos().getColumns());
 		actualizarTotalAlimentos();
 	}
-	
+
 	// Actualiza los paneles de requisitos y finalizar reservacion en tiempo real
 	private void actualizarResumenCreate() {
-	    String nombreHabitacion = (String) create.getCbxHabitacion().getSelectedItem();
-	    Habitacion h = habitaciones.findByNombre(nombreHabitacion);
-	    if (h == null) return;
+		String nombreHabitacion = (String) create.getCbxHabitacion().getSelectedItem();
+		Habitacion h = habitaciones.findByNombre(nombreHabitacion);
+		if (h == null)
+			return;
 
-	    Date entrada = create.getDtFechaEntrada().getDate();
-	    Date salida = create.getDtFechaSalida().getDate();
-	    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+		Date entrada = create.getDtFechaEntrada().getDate();
+		Date salida = create.getDtFechaSalida().getDate();
+		SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
-	    create.getLblHabiResultado().setText(h.getNombre());
-	    create.getLblCapacidadR().setText(String.valueOf(h.getCapacidad()));
-	    create.getLblTarifaR().setText(String.format("%.0f", h.getTarifa()));
-	    create.getLblFechaEntrada_1().setText("Fecha Entrada: " + (entrada != null ? sdf.format(entrada) : "-"));
-	    create.getLblFechaSalida_1().setText("Fecha Salida: " + (salida != null ? sdf.format(salida) : "-"));
+		create.getLblHabiResultado().setText(h.getNombre());
+		create.getLblCapacidadR().setText(String.valueOf(h.getCapacidad()));
+		create.getLblTarifaR().setText(String.format("%.0f", h.getTarifa()));
+		create.getLblFechaEntrada_1().setText("Fecha Entrada: " + (entrada != null ? sdf.format(entrada) : "-"));
+		create.getLblFechaSalida_1().setText("Fecha Salida: " + (salida != null ? sdf.format(salida) : "-"));
 
-	    boolean disponible = entrada != null && salida != null && !entrada.after(salida) && reservaciones.estaDisponible(h, entrada, salida);
-	    create.getLblDisponible().setText("Habitacion Disponible: " + (disponible ? "Si" : "No"));
+		boolean disponible = entrada != null && salida != null && !entrada.after(salida)
+				&& reservaciones.estaDisponible(h, entrada, salida);
+		create.getLblDisponible().setText("Habitacion Disponible: " + (disponible ? "Si" : "No"));
 
-	    int personas = 0;
-	    try { personas = Integer.parseInt(create.getTxtPersonas().getText().trim()); } catch (NumberFormatException e) {}
-	    create.getLblCapacidad().setText("Capacidad Maxima: " + (personas > 0 && personas <= h.getCapacidad() ? "Ok" : "No"));
+		int personas = 0;
+		try {
+			personas = Integer.parseInt(create.getTxtPersonas().getText().trim());
+		} catch (NumberFormatException e) {
+		}
+		create.getLblCapacidad()
+				.setText("Capacidad Maxima: " + (personas > 0 && personas <= h.getCapacidad() ? "Ok" : "No"));
 
-	    if (entrada != null && salida != null && !entrada.after(salida)) {
-	        int noches = (int) TimeUnit.DAYS.convert(salida.getTime() - entrada.getTime(), TimeUnit.MILLISECONDS);
-	        double costoNoche = personas * h.getTarifa();
-	        create.getLblCostoPorNoche().setText("" + costoNoche);
-	        create.getLblCostoTotalHospedaje().setText("" + (costoNoche * noches));
-	        create.getLblCantidadDePersonas().setText("" + personas);
-	        create.getLblCantidadDeNoches().setText("" + noches);
-	    }
+		if (entrada != null && salida != null && !entrada.after(salida)) {
+			int noches = (int) TimeUnit.DAYS.convert(salida.getTime() - entrada.getTime(), TimeUnit.MILLISECONDS);
+			double costoNoche = personas * h.getTarifa();
+			create.getLblCostoPorNoche().setText("" + costoNoche);
+			create.getLblCostoTotalHospedaje().setText("" + (costoNoche * noches));
+			create.getLblCantidadDePersonas().setText("" + personas);
+			create.getLblCantidadDeNoches().setText("" + noches);
+		}
 	}
 }
