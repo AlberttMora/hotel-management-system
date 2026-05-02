@@ -1,6 +1,7 @@
 package com.gestionhoteleria.mvc.models;
 
 import java.util.Date;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 
 public class ListaReservaciones {
@@ -38,14 +39,15 @@ public class ListaReservaciones {
     }
 
     public Object[][] getData() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Object[][] data = new Object[lista.size()][7];
         int i = 0;
         for (Reservacion item : lista) {
             data[i][0] = item.getId();
             data[i][1] = item.getNombreCliente();
             data[i][2] = item.getHabitacion().getNombre();
-            data[i][3] = item.getFechaEntrada();
-            data[i][4] = item.getFechaSalida();
+            data[i][3] = sdf.format(item.getFechaEntrada());
+            data[i][4] = sdf.format(item.getFechaSalida());
             data[i][5] = item.getCantPersonas();
             data[i][6] = item.getCantNoches();
             i++;
@@ -62,7 +64,7 @@ public class ListaReservaciones {
     }
 
     public String[] getColumnsAlimentos() {
-        // Corregido se reemplaza "ID" por "#" porque el id local de cada
+        // se reemplaza "ID" por "#"
         // ListaAlimentos empieza en 1 en cada reservacion, no es un ID global unico.
         return new String[]{"#", "Alimento", "Cantidad"};
     }

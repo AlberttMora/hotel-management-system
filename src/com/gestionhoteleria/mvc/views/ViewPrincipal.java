@@ -35,7 +35,7 @@ public class ViewPrincipal extends JFrame {
 	 */
 	public ViewPrincipal() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 720, 520);
+		setBounds(100, 100, 950, 650);
 		contentPane = new JPanel();
 		contentPane.setBackground(UIManager.getColor("Button.light"));
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -115,10 +115,11 @@ public class ViewPrincipal extends JFrame {
         lblTituloSeccion.setText(" " + textoTitulo); //titulo
         
         pnlContenido.removeAll(); 
+        pnlContenido.add(pnlHeader, BorderLayout.NORTH);
         pnlContenido.add(panelRecibido, BorderLayout.CENTER); 
-        
+       
+        pnlContenido.revalidate(); 
         pnlContenido.repaint();
-        pnlContenido.revalidate();
     }
 
  //los tqm, buenas noches

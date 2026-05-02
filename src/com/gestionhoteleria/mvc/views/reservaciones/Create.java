@@ -105,11 +105,11 @@ public class Create extends JPanel {
 		Requisitos.setLayout(null);
 
 		lblDisponible = new JLabel("Habitacion Disponible");
-		lblDisponible.setBounds(12, 39, 143, 16);
+		lblDisponible.setBounds(12, 39, 183, 16);
 		Requisitos.add(lblDisponible);
 
 		lblCapacidad = new JLabel("Capacidad Maxima");
-		lblCapacidad.setBounds(12, 72, 143, 16);
+		lblCapacidad.setBounds(12, 72, 183, 16);
 		Requisitos.add(lblCapacidad);
 
 		JPanel panel_1 = new JPanel();
@@ -120,70 +120,72 @@ public class Create extends JPanel {
 		add(panel_1);
 		panel_1.setLayout(null);
 
+		// ---- Columna izquierda ----
 		lblHabitacion_1 = new JLabel("Habitacion:");
 		lblHabitacion_1.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblHabitacion_1.setBounds(12, 40, 69, 16);
+		lblHabitacion_1.setBounds(12, 30, 90, 16);
 		panel_1.add(lblHabitacion_1);
+
+		lblHabiResultado = new JLabel("");
+		lblHabiResultado.setBounds(105, 30, 100, 16);
+		panel_1.add(lblHabiResultado);
 
 		lblCapacidadMaxima = new JLabel("Capacidad Maxima:");
 		lblCapacidadMaxima.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblCapacidadMaxima.setBounds(12, 60, 118, 16);
+		lblCapacidadMaxima.setBounds(12, 50, 118, 16);
 		panel_1.add(lblCapacidadMaxima);
+
+		lblCapacidadR = new JLabel("0");
+		lblCapacidadR.setBounds(133, 50, 56, 16);
+		panel_1.add(lblCapacidadR);
 
 		lblTarifaPorPersona = new JLabel("Tarifa por persona por noche:");
 		lblTarifaPorPersona.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblTarifaPorPersona.setBounds(12, 80, 205, 16);
+		lblTarifaPorPersona.setBounds(12, 70, 190, 16);
 		panel_1.add(lblTarifaPorPersona);
+
+		lblTarifaR = new JLabel("");
+		lblTarifaR.setBounds(205, 70, 60, 16);
+		panel_1.add(lblTarifaR);
 
 		lblFechaEntrada_1 = new JLabel("Fecha Entrada:");
 		lblFechaEntrada_1.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblFechaEntrada_1.setBounds(12, 100, 94, 16);
+		lblFechaEntrada_1.setBounds(12, 90, 200, 16);
 		panel_1.add(lblFechaEntrada_1);
 
 		lblFechaSalida_1 = new JLabel("Fecha Salida:");
 		lblFechaSalida_1.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblFechaSalida_1.setBounds(12, 120, 83, 16);
+		lblFechaSalida_1.setBounds(12, 110, 200, 16);
 		panel_1.add(lblFechaSalida_1);
 
+		// ---- Columna derecha ----
 		lblCantidadDePersonas = new JLabel("Cantidad de Personas:");
 		lblCantidadDePersonas.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblCantidadDePersonas.setBounds(251, 13, 135, 16);
+		lblCantidadDePersonas.setBounds(270, 30, 210, 16);
 		panel_1.add(lblCantidadDePersonas);
 
 		lblCantidadDeNoches = new JLabel("Cantidad de Noches:");
 		lblCantidadDeNoches.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblCantidadDeNoches.setBounds(251, 40, 135, 16);
+		lblCantidadDeNoches.setBounds(270, 50, 210, 16);
 		panel_1.add(lblCantidadDeNoches);
 
 		lblCostoPorNoche = new JLabel("Costo por Noche:");
 		lblCostoPorNoche.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblCostoPorNoche.setBounds(235, 60, 200, 16);
+		lblCostoPorNoche.setBounds(270, 70, 210, 16);
 		panel_1.add(lblCostoPorNoche);
 
 		lblCostoTotalHospedaje = new JLabel("Costo Total Hospedaje:");
 		lblCostoTotalHospedaje.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblCostoTotalHospedaje.setBounds(235, 80, 151, 16);
+		lblCostoTotalHospedaje.setBounds(270, 90, 210, 16);
 		panel_1.add(lblCostoTotalHospedaje);
 
 		btnReservar = new JButton("Reservar");
-		btnReservar.setBounds(235, 120, 86, 25);
+		btnReservar.setBounds(270, 118, 86, 25);
 		panel_1.add(btnReservar);
 
 		btnCancelar = new JButton("Cancelar");
-		btnCancelar.setBounds(333, 120, 85, 25);
+		btnCancelar.setBounds(368, 118, 85, 25);
 		panel_1.add(btnCancelar);
-
-		lblHabiResultado = new JLabel("");
-		lblHabiResultado.setBounds(78, 39, 56, 16);
-		panel_1.add(lblHabiResultado);
-
-		lblCapacidadR = new JLabel("0");
-		lblCapacidadR.setBounds(124, 59, 56, 16);
-		panel_1.add(lblCapacidadR);
-
-		lblTarifaR = new JLabel("");
-		lblTarifaR.setBounds(181, 79, 48, 16);
-		panel_1.add(lblTarifaR);
 	}
 
 	public JDateChooser getDtFechaEntrada() {

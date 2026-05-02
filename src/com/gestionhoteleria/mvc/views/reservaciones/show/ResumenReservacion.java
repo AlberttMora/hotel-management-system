@@ -58,14 +58,12 @@ public class ResumenReservacion extends JPanel {
 		panelPrincipal.setLayout(new BorderLayout(0, 20));
 		add(panelPrincipal, BorderLayout.CENTER);
 
-		// ====================== PANEL SUPERIOR ======================
 		JPanel panelSuperior = new JPanel();
 		panelSuperior.setBackground(Color.WHITE);
 		panelSuperior.setLayout(new GridLayout(1, 2, 30, 0));
 		panelSuperior.setPreferredSize(new Dimension(0, 350));
 		panelPrincipal.add(panelSuperior, BorderLayout.NORTH);
 
-		// ====================== PANEL IZQUIERDO - Datos ======================
 		JPanel panelDatos = new JPanel();
 		panelDatos.setBackground(Color.WHITE);
 		panelDatos.setBorder(new LineBorder(new Color(180, 180, 180)));
@@ -141,8 +139,7 @@ public class ResumenReservacion extends JPanel {
 		btnEditar = new JButton("Editar");
 		btnEditar.setPreferredSize(new Dimension(100, 35));
 		panelBtnEditar.add(btnEditar);
-
-		// ====================== PANEL DERECHO - Alimentos ======================
+		
 		JPanel panelAlimentos = new JPanel();
 		panelAlimentos.setBackground(Color.WHITE);
 		panelAlimentos.setBorder(new LineBorder(new Color(180, 180, 180)));
@@ -168,7 +165,7 @@ public class ResumenReservacion extends JPanel {
 		panelAlimentos.add(panelTabla, BorderLayout.CENTER);
 
 		modeloTabla = new DefaultTableModel(new Object[][] {},
-				new String[] { "ID", "Producto", "Cantidad", "Subtotal" });
+				new String[] { "ID", "Alimento", "Precio" });
 
 		tableAlimentos = new JTable(modeloTabla);
 		tableAlimentos.setRowHeight(26);
@@ -186,14 +183,14 @@ public class ResumenReservacion extends JPanel {
 		btnAlimentos.setPreferredSize(new Dimension(120, 35));
 		panelBtnAlimentos.add(btnAlimentos);
 
-		// ====================== PANEL INFERIOR - Resumen ======================
 		JPanel panelResumen = new JPanel();
 		panelResumen.setBackground(Color.WHITE);
 		panelResumen.setBorder(new CompoundBorder(new EmptyBorder(0, 0, 0, 0),
 				new CompoundBorder(new LineBorder(new Color(180, 180, 180)), new EmptyBorder(20, 25, 20, 25))));
 		panelResumen.setLayout(new BoxLayout(panelResumen, BoxLayout.Y_AXIS));
-		panelPrincipal.add(panelResumen, BorderLayout.CENTER);
-
+		panelResumen.setPreferredSize(new Dimension(0, 175));
+		panelPrincipal.add(panelResumen, BorderLayout.SOUTH);
+		
 		lblPersonas = new JLabel("Cantidad de Personas: ");
 		lblPersonas.setFont(new Font("Tahoma", Font.BOLD, 14));
 		panelResumen.add(lblPersonas);
@@ -229,7 +226,6 @@ public class ResumenReservacion extends JPanel {
 		panelResumen.add(lblTotalFinal);
 	}
 
-	// ====================== SETTERS ======================
 	public void setId(String val) {
 		lblId.setText("ID: " + val);
 	}

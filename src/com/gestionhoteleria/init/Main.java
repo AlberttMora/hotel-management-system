@@ -1,9 +1,7 @@
 package com.gestionhoteleria.init;
 
-import com.formdev.flatlaf.*;
+import com.gestionhoteleria.mvc.controllers.*;
 import com.formdev.flatlaf.intellijthemes.*;
-import com.gestionhoteleria.mvc.controllers.ControllerHotel;
-
 public class Main {
 
 	public static void main(String[] args) {
