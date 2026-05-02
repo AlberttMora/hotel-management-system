@@ -1,3 +1,4 @@
+
 package com.gestionhoteleria.mvc.views;
 
 import java.awt.BorderLayout;
@@ -124,7 +125,7 @@ public class ViewPrincipal extends JFrame {
         pnlContenido.revalidate();
     }
 
- 
+ //los tqm, buenas noches
     public void mostrarMensaje(String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, "Hotel la Cricka", JOptionPane.INFORMATION_MESSAGE);
     }

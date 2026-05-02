@@ -180,6 +180,46 @@ public class Create extends JPanel {
 		lblTarifaR.setBounds(181, 79, 48, 16);
 		panel_1.add(lblTarifaR);
 	}
+
+	public JComboBox getCbxHabitacion() {
+		return cbxHabitacion;
+	}
+
+	public void setCbxHabitacion(JComboBox cbxHabitacion) {
+		this.cbxHabitacion = cbxHabitacion;
+	}
+
+	public JTextField getTxtCliente() {
+		return txtCliente;
+	}
+
+	public void setTxtCliente(JTextField txtCliente) {
+		this.txtCliente = txtCliente;
+	}
+
+	public JTextField getTxtPersonas() {
+		return txtPersonas;
+	}
+
+	public void setTxtPersonas(JTextField txtPersonas) {
+		this.txtPersonas = txtPersonas;
+	}
+
+	public JButton getBtnReservar() {
+		return btnReservar;
+	}
+
+	public void setBtnReservar(JButton btnReservar) {
+		this.btnReservar = btnReservar;
+	}
+
+	public JButton getBtnCancelar() {
+		return btnCancelar;
+	}
+//jaja
+	public void setBtnCancelar(JButton btnCancelar) {
+		this.btnCancelar = btnCancelar;
+	}
 	
 	
 }

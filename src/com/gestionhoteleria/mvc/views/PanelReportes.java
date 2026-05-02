@@ -249,5 +249,5 @@ public class PanelReportes extends JPanel {
 	public void setBtnCargar(JButton btnCargar) {
 		this.btnCargar = btnCargar;
 	}
-	
+	//holi
 }
