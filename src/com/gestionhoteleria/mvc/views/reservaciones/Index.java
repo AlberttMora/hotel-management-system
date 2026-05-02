@@ -9,6 +9,36 @@ public class Index extends JPanel {
 	 */
 	public Index() {
 
+	    public Index() {
+	    	
+	    }
+	    // ====================== GETTERS ======================
+	    public JTextField getTxtBuscar() { 
+	    	return txtBuscar; 
+	    	}
+	    
+	    public JTable getTableReservaciones() { 
+	    	return tableReservaciones; 
+	    	}
+	    
+	    public DefaultTableModel getModeloTabla() { 
+	    	return modeloTabla; 
+	    	}
+	    
+	    public JButton getBtnNuevo() { 
+	    	return btnNuevo; 
+	    	}
+	    
+	    public JButton getBtnVer() { 
+	    	return btnVer; 
+	    	}
+	    
+	    public JButton getBtnEliminar() { 
+	    	return btnEliminar; 
+	    	}
+	    
+	    public JButton getBtnAlimentos() { 
+	    	return btnAlimentos; 
+	    	}
 	}
-
 }
