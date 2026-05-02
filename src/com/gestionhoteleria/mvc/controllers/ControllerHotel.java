@@ -50,7 +50,7 @@ public class ControllerHotel extends Functions {
 	}
 
 	private void cargarDatos() {
-		// Categoría: Comida Tradicional
+		// Categorï¿½a: Comida Tradicional
 		Categoria tradicional = new Categoria("Comida Tradicional");
 		tradicional.getAlimentos().store(new Alimento("Gallo pinto con huevo y maduro", 2500));
 		tradicional.getAlimentos().store(new Alimento("Casado (chuleta, pollo o pescado)", 3500));
@@ -58,51 +58,51 @@ public class ControllerHotel extends Functions {
 		tradicional.getAlimentos().store(new Alimento("Sopa de mariscos", 5500));
 		tradicional.getAlimentos().store(new Alimento("Rice and Beans", 4500));
 
-		// Categoría: Comida Rápida
-		Categoria rapida = new Categoria("Comida Rápida");
+		// Categorï¿½a: Comida Rï¿½pida
+		Categoria rapida = new Categoria("Comida Rï¿½pida");
 		rapida.getAlimentos().store(new Alimento("Hamburguesa con papas", 3500));
 		rapida.getAlimentos().store(new Alimento("Taco doble", 3000));
 		rapida.getAlimentos().store(new Alimento("Burrito", 3000));
 		rapida.getAlimentos().store(new Alimento("Chalupa (pollo o carne)", 3500));
 
-		// Categoría: Bebidas
+		// Categorï¿½a: Bebidas
 		Categoria bebidas = new Categoria("Bebidas");
 		bebidas.getAlimentos().store(new Alimento("Refresco natural", 1000));
 		bebidas.getAlimentos().store(new Alimento("Refresco gaseoso", 1500));
 		bebidas.getAlimentos().store(new Alimento("Cerveza", 2000));
-		bebidas.getAlimentos().store(new Alimento("Café", 800));
+		bebidas.getAlimentos().store(new Alimento("Cafï¿½", 800));
 
-		// Categoría: Postres
+		// Categorï¿½a: Postres
 		Categoria postres = new Categoria("Postres");
 		postres.getAlimentos().store(new Alimento("Tres leches", 2500));
 		postres.getAlimentos().store(new Alimento("Flan de coco", 2000));
 		postres.getAlimentos().store(new Alimento("Queque de chocolate", 1500));
 
-		// Guardar categorías
+		// Guardar categorï¿½as
 		categorias.store(tradicional);
 		categorias.store(rapida);
 		categorias.store(bebidas);
 		categorias.store(postres);
 
 		// Habitaciones
-		habitaciones.store(new Habitacion("Bocaracá", 6, 7000));
+		habitaciones.store(new Habitacion("Bocaracï¿½", 6, 7000));
 		habitaciones.store(new Habitacion("Terciopelo", 5, 8000));
 		habitaciones.store(new Habitacion("Oropel", 4, 9000));
 		habitaciones.store(new Habitacion("Coral", 3, 10000));
 
 		// Reservaciones sin alimentos
-		Reservacion r1 = new Reservacion(habitaciones.find(1), "Juan Pérez", fecha(2025, 1, 1), fecha(2025, 1, 5), 3);
-		Reservacion r2 = new Reservacion(habitaciones.find(2), "María López", fecha(2025, 1, 10), fecha(2025, 1, 12), 2);
-		Reservacion r3 = new Reservacion(habitaciones.find(3), "Juan Pérez", fecha(2025, 2, 1), fecha(2025, 2, 4), 4);
+		Reservacion r1 = new Reservacion(habitaciones.find(1), "Juan Pï¿½rez", fecha(2025, 1, 1), fecha(2025, 1, 5), 3);
+		Reservacion r2 = new Reservacion(habitaciones.find(2), "Marï¿½a Lï¿½pez", fecha(2025, 1, 10), fecha(2025, 1, 12), 2);
+		Reservacion r3 = new Reservacion(habitaciones.find(3), "Juan Pï¿½rez", fecha(2025, 2, 1), fecha(2025, 2, 4), 4);
 		Reservacion r4 = new Reservacion(habitaciones.find(4), "Carlos Mora", fecha(2025, 2, 10), fecha(2025, 2, 13), 2);
-		Reservacion r5 = new Reservacion(habitaciones.find(1), "Ana Jiménez", fecha(2025, 3, 1), fecha(2025, 3, 3), 5);
+		Reservacion r5 = new Reservacion(habitaciones.find(1), "Ana Jimï¿½nez", fecha(2025, 3, 1), fecha(2025, 3, 3), 5);
 
 		// Reservaciones con alimentos
-		Reservacion r6 = new Reservacion(habitaciones.find(2), "Juan Pérez", fecha(2025, 3, 10), fecha(2025, 3, 14), 3);
+		Reservacion r6 = new Reservacion(habitaciones.find(2), "Juan Pï¿½rez", fecha(2025, 3, 10), fecha(2025, 3, 14), 3);
 		r6.getAlimentos().store(new Alimento("Gallo pinto con huevo y maduro", 2500));
 		r6.getAlimentos().store(new Alimento("Refresco natural", 1000));
 
-		Reservacion r7 = new Reservacion(habitaciones.find(3), "María López", fecha(2025, 4, 1), fecha(2025, 4, 5), 2);
+		Reservacion r7 = new Reservacion(habitaciones.find(3), "Marï¿½a Lï¿½pez", fecha(2025, 4, 1), fecha(2025, 4, 5), 2);
 		r7.getAlimentos().store(new Alimento("Arroz con pollo", 3000));
 		r7.getAlimentos().store(new Alimento("Cerveza", 2000));
 		r7.getAlimentos().store(new Alimento("Tres leches", 2500));
@@ -116,9 +116,9 @@ public class ControllerHotel extends Functions {
 		r9.getAlimentos().store(new Alimento("Cerveza", 2000));
 		r9.getAlimentos().store(new Alimento("Flan de coco", 2000));
 
-		Reservacion r10 = new Reservacion(habitaciones.find(2), "Ana Jiménez", fecha(2025, 5, 10), fecha(2025, 5, 13), 2);
+		Reservacion r10 = new Reservacion(habitaciones.find(2), "Ana Jimï¿½nez", fecha(2025, 5, 10), fecha(2025, 5, 13), 2);
 		r10.getAlimentos().store(new Alimento("Rice and Beans", 4500));
-		r10.getAlimentos().store(new Alimento("Café", 800));
+		r10.getAlimentos().store(new Alimento("Cafï¿½", 800));
 
 		// Guardar reservaciones
 		reservaciones.store(r1);
@@ -176,7 +176,11 @@ public class ControllerHotel extends Functions {
 
 	// Muestra el listado de reservaciones
 	public void index() {
-
+		index.getModelo().setDataVector(
+			reservaciones.getData(),
+			reservaciones.getColumns()
+		);
+		view.setContenido(index, "Hotel La Cricka de Martha - Reservaciones");
 	}
 
 	// Muestra el formulario de nueva reservacion
@@ -185,12 +189,52 @@ public class ControllerHotel extends Functions {
 		for (Habitacion h : habitaciones.getAll()) {
 			create.getCbxHabitacion().addItem(h.getNombre());
 		}
-		view.setContenido(create, "Hotel La Cricka de Martha - Nueva Reservación");
+		view.setContenido(create, "Hotel La Cricka de Martha - Nueva Reservaciï¿½n");
 	}
 
 	// Muestra el resumen de una reservacion seleccionada
 	public void show() {
+		int id = getSelectedID(index.getTable());
+		if (id < 0) {
+			view.mostrarMensaje("Seleccione una reservaciï¿½n");
+			return;
+		}
+		reservacionActiva = reservaciones.find(id);
 
+		// Datos generales
+		resumenReservacion.setId(String.valueOf(reservacionActiva.getId()));
+		resumenReservacion.setCliente(reservacionActiva.getNombreCliente());
+		resumenReservacion.setHabitacion(reservacionActiva.getHabitacion().getNombre());
+		resumenReservacion.setCapacidad(String.valueOf(reservacionActiva.getHabitacion().getCapacidad()));
+		resumenReservacion.setTarifa(String.valueOf(reservacionActiva.getHabitacion().getTarifa()));
+		resumenReservacion.setEntrada(reservacionActiva.getFechaEntrada().toString());
+		resumenReservacion.setSalida(reservacionActiva.getFechaSalida().toString());
+
+		// Calculos
+		int personas = reservacionActiva.getCantPersonas();
+		int noches = reservacionActiva.getCantNoches();
+		double tarifa = reservacionActiva.getHabitacion().getTarifa();
+		double totalHospedaje = personas * tarifa * noches;
+
+		double totalAlimentos = 0;
+		for (Alimento a : reservacionActiva.getAlimentos().getAll()) {
+			totalAlimentos += a.getPrecio();
+		}
+
+		resumenReservacion.setPersonas(String.valueOf(personas));
+		resumenReservacion.setNoches(String.valueOf(noches));
+		resumenReservacion.setCostoNoche(String.valueOf(tarifa));
+		resumenReservacion.setTotalHospedaje(String.valueOf(totalHospedaje));
+		resumenReservacion.setTotalAlimentos(String.valueOf(totalAlimentos));
+		resumenReservacion.setTotalFinal(String.valueOf(totalHospedaje + totalAlimentos));
+
+		// Tabla de alimentos
+		resumenReservacion.getModeloTabla().setDataVector(
+			reservacionActiva.getAlimentos().getData(),
+			reservacionActiva.getAlimentos().getColumns()
+		);
+
+		view.setContenido(resumenReservacion, "Hotel La Cricka de Martha - Resumen");
 	}
 
 	// Carga los datos de la reservacion activa en la vista de alimentos
@@ -218,7 +262,7 @@ public class ControllerHotel extends Functions {
 	public void alimentos() {
 		int id = getSelectedID(index.getTable());
 		if (id < 0) {
-			view.mostrarMensaje("Seleccione una reservación");
+			view.mostrarMensaje("Seleccione una reservaciï¿½n");
 			return;
 		}
 		reservacionActiva = reservaciones.find(id);
@@ -226,16 +270,46 @@ public class ControllerHotel extends Functions {
 		view.setContenido(alimentosReservacion, "Hotel La Cricka de Martha - Alimentos");
 	}
 
-	// Carga y muestra los reportes — [companera]
+	// Carga y muestra los reportes â€” [companera]
 	public void reportes() {
+		// Top 3 clientes frecuentes
+		resumenReservacion.getModeloTabla();
+		reportes.getTableClientes().setModel(new javax.swing.table.DefaultTableModel(
+			reservaciones.topClientes(3),
+			reservaciones.getColumnsClientes()
+		));
 
+		// Top 3 alimentos mas consumidos
+		reportes.getTableAlimentos().setModel(new javax.swing.table.DefaultTableModel(
+			reservaciones.topAlimentos(3),
+			reservaciones.getColumnsAlimentos()
+		));
+
+		// Ventas por rango de fechas
+		Date inicio = reportes.getDtFechaInicio().getDate();
+		Date fin = reportes.getDtFechaFin().getDate();
+
+		if (inicio != null && fin != null) {
+			Object[] ventas = reservaciones.ventasPorRango(inicio, fin);
+			int totalReservaciones = (int) ventas[0];
+			double totalHospedaje = (double) ventas[1];
+			double totalAlimentos = (double) ventas[2];
+			double totalFinal = totalHospedaje + totalAlimentos;
+
+			reportes.getLblTotalHospedaje().setText(String.valueOf(totalReservaciones));
+			reportes.getLblTotalReservas().setText(String.format("%.2f", totalHospedaje));
+			reportes.getLblTotalAli().setText(String.format("%.2f", totalAlimentos));
+			reportes.getLblTotalFinal().setText(String.format("%.2f", totalFinal));
+		}
+
+		view.setContenido(reportes, "Hotel La Cricka de Martha - Reportes");
 	}
 
 	// Elimina la reservacion seleccionada
 	public void eliminar() {
 		int id = getSelectedID(index.getTable());
 		if (id < 0) {
-			view.mostrarMensaje("Seleccione una reservación");
+			view.mostrarMensaje("Seleccione una reservaciï¿½n");
 			return;
 		}
 		reservaciones.destroy(id);
@@ -261,7 +335,7 @@ public class ControllerHotel extends Functions {
 			return false;
 		}
 		if (!reservaciones.estaDisponible(habitacion, fechaEntrada, fechaSalida)) {
-			view.mostrarMensaje("La habitación no está disponible en esas fechas");
+			view.mostrarMensaje("La habitaciï¿½n no estï¿½ disponible en esas fechas");
 			return false;
 		}
 		return true;
@@ -272,7 +346,7 @@ public class ControllerHotel extends Functions {
 		String nombreHabitacion = (String) create.getCbxHabitacion().getSelectedItem();
 		Habitacion habitacion = habitaciones.findByNombre(nombreHabitacion);
 		if (habitacion == null) {
-			view.mostrarMensaje("Seleccione una habitación");
+			view.mostrarMensaje("Seleccione una habitaciï¿½n");
 			return;
 		}
 		String cliente = create.getTxtCliente().getText().trim();
