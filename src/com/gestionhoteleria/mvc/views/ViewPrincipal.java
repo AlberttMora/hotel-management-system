@@ -92,9 +92,14 @@ public class ViewPrincipal extends JFrame {
 		lblTituloSeccion.setForeground(Color.WHITE);
 		lblTituloSeccion.setFont(new Font("Tahoma", Font.BOLD, 17));
 		pnlHeader.add(lblTituloSeccion);
-		
-		
 	}
+	
+	public void init() { 
+		setVisible(true);
+		setLocationRelativeTo(null);
+		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	}
+	
 	public JButton getBtnNuevaReservacion() {
 		return btnNuevaReservacion;
 	}
@@ -113,9 +118,9 @@ public class ViewPrincipal extends JFrame {
 	public void setBtnReportes(JButton btnReportes) {
 		this.btnReportes = btnReportes;
 	}
+	
 	// metodos para poder cambiar los jpanel y cambiar el titulo del encabezado 
-
-    public void cambiarPanel(JPanel panelRecibido, String textoTitulo) {
+    public void setContenido(JPanel panelRecibido, String textoTitulo) {
         lblTituloSeccion.setText(" " + textoTitulo); //titulo
         
         pnlContenido.removeAll(); 

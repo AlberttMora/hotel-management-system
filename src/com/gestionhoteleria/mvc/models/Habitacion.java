@@ -6,7 +6,7 @@ public class Habitacion {
 	private String nombre;
 	private int capacidad;
 	private double tarifa;
-	
+
 	public Habitacion(int id, String nombre, int capacidad, double tarifa) {
 		this.id = id;
 		this.nombre = nombre;
@@ -54,6 +54,7 @@ public class Habitacion {
 
 	@Override
 	public String toString() {
-		return "Habitacion [id=" + id + ", nombre=" + nombre + ", capacidad=" + capacidad + ", tarifa=" + tarifa + "]";
-	}	
+		return nombre + " (Capacidad: " + capacidad + ")";
+	}
+
 }
