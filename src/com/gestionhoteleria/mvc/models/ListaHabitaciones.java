@@ -29,7 +29,7 @@ public class ListaHabitaciones {
 		return item;
 	}
 
-	// Busca un alimento por nombre
+	// Busca una habitacion por nombre
 	public Habitacion findByNombre(String nombre) {
 		for (Habitacion h : lista) {
 			if (h.getNombre().equals(nombre)) {

@@ -87,9 +87,8 @@ public class ViewPrincipal extends JFrame {
 	}
 	
 	public void init() { 
-		setVisible(true);
 		setLocationRelativeTo(null);
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setVisible(true);
 	}
 	
 	public JButton getBtnNuevaReservacion() {

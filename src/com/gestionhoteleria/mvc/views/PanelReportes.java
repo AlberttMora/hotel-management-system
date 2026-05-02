@@ -4,6 +4,8 @@ import javax.swing.JPanel;
 import java.awt.Color;
 import javax.swing.JTable;
 import javax.swing.border.TitledBorder;
+import javax.swing.table.DefaultTableModel;
+
 import java.awt.BorderLayout;
 import javax.swing.JScrollPane;
 import java.awt.Font;
@@ -19,6 +21,8 @@ public class PanelReportes extends JPanel {
 	 */
 	private static final long serialVersionUID = 1L;
 	private JTable tableClientes;
+	private DefaultTableModel modeloClientes; //[AM] faltaban los modelos
+	private DefaultTableModel modeloAlimentos;
 	private JTable tableAlimentos;
 	private JPanel panelInferior;
 	private JLabel lblReservaciones;
@@ -73,6 +77,12 @@ public class PanelReportes extends JPanel {
 		
 		tableAlimentos = new JTable();
 		scrollPane_1.setViewportView(tableAlimentos);
+		
+		modeloClientes = new DefaultTableModel();
+		tableClientes.setModel(modeloClientes);
+
+		modeloAlimentos = new DefaultTableModel();
+		tableAlimentos.setModel(modeloAlimentos);
 		
 		panelInferior = new JPanel();
 		panelInferior.setBackground(Color.WHITE);
@@ -249,6 +259,14 @@ public class PanelReportes extends JPanel {
 
 	public void setBtnCargar(JButton btnCargar) {
 		this.btnCargar = btnCargar;
+	}
+	
+	public DefaultTableModel getModeloClientes() {
+	    return modeloClientes;
+	}
+
+	public DefaultTableModel getModeloAlimentos() {
+	    return modeloAlimentos;
 	}
 	//holi
 }

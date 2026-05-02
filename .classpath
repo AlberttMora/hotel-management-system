@@ -4,5 +4,6 @@
 	<classpathentry kind="src" path="src"/>
 	<classpathentry kind="lib" path="src/com/gestionhoteleria/libs/jcalendar-1.4.jar"/>
 	<classpathentry kind="lib" path="src/com/gestionhoteleria/libs/flatlaf-3.6.1.jar"/>
+	<classpathentry kind="lib" path="src/com/gestionhoteleria/libs/flatlaf-intellij-themes-3.6.1.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
