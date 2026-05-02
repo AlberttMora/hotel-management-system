@@ -11,13 +11,15 @@ import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.JButton;
-import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import java.awt.Dimension;
-import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 public class Index extends JPanel {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private JButton btnNuevo;
 	private JButton btnVer;
 	private JButton btnEliminar;

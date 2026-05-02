@@ -8,15 +8,16 @@ import java.awt.BorderLayout;
 import javax.swing.JScrollPane;
 import java.awt.Font;
 import javax.swing.UIManager;
-import java.awt.SystemColor;
 import javax.swing.JLabel;
 import com.toedter.calendar.JDateChooser;
 import javax.swing.JButton;
-import javax.swing.border.MatteBorder;
 import javax.swing.border.LineBorder;
-import java.awt.Dimension;
 
 public class PanelReportes extends JPanel {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private JTable tableClientes;
 	private JTable tableAlimentos;
 	private JPanel panelInferior;

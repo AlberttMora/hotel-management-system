@@ -2,8 +2,6 @@
 package com.gestionhoteleria.mvc.views;
 
 import java.awt.BorderLayout;
-import java.awt.EventQueue;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -11,16 +9,10 @@ import java.awt.Dimension;
 import java.awt.Color;
 import javax.swing.UIManager;
 import javax.swing.JButton;
-import javax.swing.border.BevelBorder;
-import javax.swing.border.CompoundBorder;
-import javax.swing.border.EtchedBorder;
-import javax.swing.border.TitledBorder;
-import javax.swing.JTextField;
 import java.awt.Font;
 import javax.swing.border.LineBorder;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.SwingConstants;
 
 public class ViewPrincipal extends JFrame {
 
