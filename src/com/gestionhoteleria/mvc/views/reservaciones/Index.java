@@ -5,12 +5,10 @@ import javax.swing.JScrollPane;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.Dimension;
 import java.awt.FlowLayout;
 
 import javax.swing.JLabel;
 import javax.swing.JTextField;
-import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.JButton;
 import javax.swing.JTabbedPane;
@@ -20,7 +18,6 @@ public class Index extends JPanel {
 	private JTextField textBuscar;
 	private JLabel lblBuscar;
 	private JButton btnBuscar;
-	private JButton btnVerTodos;
 	private JButton btnNuevo;
 	private JButton btnEditar;
 	private JButton btnEliminar;
