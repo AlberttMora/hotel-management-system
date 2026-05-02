@@ -209,7 +209,7 @@ public class Create extends JPanel {
 	public JLabel getLblFechaEntrada() {
 		return lblFechaEntrada;
 	}
-
+//s
 	public void setLblFechaEntrada(JLabel lblFechaEntrada) {
 		this.lblFechaEntrada = lblFechaEntrada;
 	}

@@ -203,7 +203,7 @@ public class ControllerHotel extends Functions {
 			return;
 		}
 		reservacionActiva = reservaciones.find(id);
-		alimentosReservacion.cargarDatos(reservacionActiva, categorias);
+		alimentosReservacion.cargarDatos(reservacionActiva, categorias);//aqui xd
 		view.setContentPane(alimentosReservacion);
 	}
 
