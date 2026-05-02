@@ -8,6 +8,7 @@ import javax.swing.JLabel;
 import javax.swing.JComboBox;
 import com.toedter.calendar.JDateChooser;
 import javax.swing.JTextField;
+import javax.swing.AbstractButton;
 import javax.swing.JButton;
 import java.awt.Font;
 
@@ -17,7 +18,7 @@ public class Create extends JPanel {
 	private JLabel lblFechaSalida;
 	private JDateChooser dtFechaSalida;
 	private JLabel lblFechaEntrada;
-	private JComboBox cbxHabitacion;
+	private JComboBox<String> cbxHabitacion;
 	private JLabel lblHabitacion;
 	private JPanel panel;
 	private JTextField txtCliente;
@@ -181,11 +182,43 @@ public class Create extends JPanel {
 		panel_1.add(lblTarifaR);
 	}
 
-	public JComboBox getCbxHabitacion() {
+	public JDateChooser getDtFechaEntrada() {
+		return dtFechaEntrada;
+	}
+
+	public void setDtFechaEntrada(JDateChooser dtFechaEntrada) {
+		this.dtFechaEntrada = dtFechaEntrada;
+	}
+
+	public JLabel getLblFechaSalida() {
+		return lblFechaSalida;
+	}
+
+	public void setLblFechaSalida(JLabel lblFechaSalida) {
+		this.lblFechaSalida = lblFechaSalida;
+	}
+
+	public JDateChooser getDtFechaSalida() {
+		return dtFechaSalida;
+	}
+
+	public void setDtFechaSalida(JDateChooser dtFechaSalida) {
+		this.dtFechaSalida = dtFechaSalida;
+	}
+
+	public JLabel getLblFechaEntrada() {
+		return lblFechaEntrada;
+	}
+
+	public void setLblFechaEntrada(JLabel lblFechaEntrada) {
+		this.lblFechaEntrada = lblFechaEntrada;
+	}
+
+	public JComboBox<String> getCbxHabitacion() {
 		return cbxHabitacion;
 	}
 
-	public void setCbxHabitacion(JComboBox cbxHabitacion) {
+	public void setCbxHabitacion(JComboBox<String> cbxHabitacion) {
 		this.cbxHabitacion = cbxHabitacion;
 	}
 
@@ -205,6 +238,22 @@ public class Create extends JPanel {
 		this.txtPersonas = txtPersonas;
 	}
 
+	public JLabel getLblFechaEntrada_1() {
+		return lblFechaEntrada_1;
+	}
+
+	public void setLblFechaEntrada_1(JLabel lblFechaEntrada_1) {
+		this.lblFechaEntrada_1 = lblFechaEntrada_1;
+	}
+
+	public JLabel getLblFechaSalida_1() {
+		return lblFechaSalida_1;
+	}
+
+	public void setLblFechaSalida_1(JLabel lblFechaSalida_1) {
+		this.lblFechaSalida_1 = lblFechaSalida_1;
+	}
+
 	public JButton getBtnReservar() {
 		return btnReservar;
 	}
@@ -216,10 +265,14 @@ public class Create extends JPanel {
 	public JButton getBtnCancelar() {
 		return btnCancelar;
 	}
-//jaja
+
 	public void setBtnCancelar(JButton btnCancelar) {
 		this.btnCancelar = btnCancelar;
 	}
+
+	
+
+	
+	}
 	
 	
-}
