@@ -3,14 +3,18 @@ package com.gestionhoteleria.mvc.views.reservaciones;
 import javax.swing.JPanel;
 import java.awt.Color;
 import javax.swing.border.TitledBorder;
+
+import com.toedter.calendar.JDateChooser;
+
 import javax.swing.UIManager;
 import javax.swing.JLabel;
 import javax.swing.JComboBox;
-import com.toedter.calendar.JDateChooser;
 import javax.swing.JTextField;
-import javax.swing.AbstractButton;
 import javax.swing.JButton;
 import java.awt.Font;
+import java.awt.SystemColor;
+import javax.swing.border.EmptyBorder;
+import javax.swing.JSpinner;
 
 public class Create extends JPanel {
 	private static final long serialVersionUID = 1L;
@@ -22,7 +26,6 @@ public class Create extends JPanel {
 	private JLabel lblHabitacion;
 	private JPanel panel;
 	private JTextField txtCliente;
-	private JTextField txtPersonas;
 	private JLabel lblDisponible;
 	private JLabel lblCapacidad;
 	private JPanel Requisitos;
@@ -40,146 +43,165 @@ public class Create extends JPanel {
 	private JLabel lblHabiResultado;
 	private JLabel lblCapacidadR;
 	private JLabel lblTarifaR;
-	
+	private JPanel panelFinalizarReservacion;
+	private JSpinner spinnerPersonas;
+
 	public Create() {
 		setBackground(UIManager.getColor("Button.disabledShadow"));
 		setLayout(null);
-		
+
 		panel = new JPanel();
 		panel.setBackground(UIManager.getColor("Button.highlight"));
-		panel.setBorder(new TitledBorder(null, "Datos de la Reservacion", TitledBorder.LEADING, TitledBorder.BELOW_TOP, null, null));
-		panel.setBounds(12, 13, 240, 191);
+		panel.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Datos de la Reservacion", TitledBorder.CENTER, TitledBorder.BELOW_TOP, null, SystemColor.text));
+		panel.setBounds(43, 13, 365, 260);
 		add(panel);
 		panel.setLayout(null);
-		
+
 		lblHabitacion = new JLabel("Habitacion:");
 		lblHabitacion.setBounds(12, 40, 69, 16);
 		panel.add(lblHabitacion);
-		
-		cbxHabitacion = new JComboBox();
-		cbxHabitacion.setBounds(79, 40, 115, 15);
+
+		cbxHabitacion = new JComboBox<String>();
+		cbxHabitacion.setBounds(79, 37, 128, 22);
 		panel.add(cbxHabitacion);
-		
+
 		lblFechaEntrada = new JLabel("Fecha Entrada:");
-		lblFechaEntrada.setBounds(12, 62, 87, 16);
+		lblFechaEntrada.setBounds(12, 74, 87, 16);
 		panel.add(lblFechaEntrada);
-		
+
 		lblFechaSalida = new JLabel("Fecha Salida:");
-		lblFechaSalida.setBounds(12, 85, 78, 16);
+		lblFechaSalida.setBounds(12, 106, 78, 16);
 		panel.add(lblFechaSalida);
-		
+
 		dtFechaEntrada = new JDateChooser();
-		dtFechaEntrada.setBounds(99, 62, 95, 16);
+		dtFechaEntrada.setBounds(89, 68, 115, 22);
 		panel.add(dtFechaEntrada);
-		
+
 		dtFechaSalida = new JDateChooser();
-		dtFechaSalida.setBounds(99, 85, 95, 16);
+		dtFechaSalida.setBounds(79, 100, 128, 22);
 		panel.add(dtFechaSalida);
-		
+
 		JLabel lblCliente = new JLabel("Cliente:");
-		lblCliente.setBounds(12, 124, 56, 16);
+		lblCliente.setBounds(12, 170, 56, 16);
 		panel.add(lblCliente);
-		
+
 		JLabel lblPersonas = new JLabel("Personas:");
-		lblPersonas.setBounds(12, 148, 62, 16);
+		lblPersonas.setBounds(12, 199, 62, 16);
 		panel.add(lblPersonas);
-		
+
 		txtCliente = new JTextField();
-		txtCliente.setBounds(59, 124, 116, 16);
+		txtCliente.setBounds(57, 168, 115, 22);
 		panel.add(txtCliente);
 		txtCliente.setColumns(10);
 		
-		txtPersonas = new JTextField();
-		txtPersonas.setColumns(10);
-		txtPersonas.setBounds(69, 148, 116, 16);
-		panel.add(txtPersonas);
-		
+		spinnerPersonas = new JSpinner();
+		spinnerPersonas.setBounds(69, 196, 103, 22);
+		panel.add(spinnerPersonas);
+
 		Requisitos = new JPanel();
 		Requisitos.setBackground(UIManager.getColor("Button.highlight"));
-		Requisitos.setBorder(new TitledBorder(null, "Requisitos de la Reservacion", TitledBorder.CENTER, TitledBorder.BELOW_TOP, null, null));
-		Requisitos.setBounds(264, 13, 207, 191);
+		Requisitos.setBorder(new TitledBorder(null, "Requisitos de la Reservacion", TitledBorder.CENTER,
+				TitledBorder.BELOW_TOP, null, null));
+		Requisitos.setBounds(430, 13, 267, 260);
 		add(Requisitos);
 		Requisitos.setLayout(null);
-		
+
 		lblDisponible = new JLabel("Habitacion Disponible");
-		lblDisponible.setBounds(12, 39, 121, 16);
+		lblDisponible.setBounds(12, 60, 183, 16);
 		Requisitos.add(lblDisponible);
-		
+
 		lblCapacidad = new JLabel("Capacidad Maxima");
-		lblCapacidad.setBounds(12, 72, 112, 16);
+		lblCapacidad.setBounds(12, 89, 183, 16);
 		Requisitos.add(lblCapacidad);
-		
-		JPanel panel_1 = new JPanel();
-		panel_1.setBackground(UIManager.getColor("Button.highlight"));
-		panel_1.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Finalizar Reservacion", TitledBorder.LEFT, TitledBorder.BELOW_TOP, null, new Color(0, 0, 0)));
-		panel_1.setBounds(12, 217, 459, 153);
-		add(panel_1);
-		panel_1.setLayout(null);
-		
+
+		panelFinalizarReservacion = new JPanel();
+		panelFinalizarReservacion.setForeground(SystemColor.textHighlightText);
+		panelFinalizarReservacion.setBackground(new Color(255, 255, 255));
+		panelFinalizarReservacion.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Finalizar Reservacion",
+				TitledBorder.LEFT, TitledBorder.BELOW_TOP, null, new Color(0, 0, 0)));
+		panelFinalizarReservacion.setBounds(43, 292, 654, 205);
+		add(panelFinalizarReservacion);
+		panelFinalizarReservacion.setLayout(null);
+
+		// ---- Columna izquierda ----
 		lblHabitacion_1 = new JLabel("Habitacion:");
-		lblHabitacion_1.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblHabitacion_1.setBounds(12, 40, 69, 16);
-		panel_1.add(lblHabitacion_1);
-		
-		lblCapacidadMaxima = new JLabel("Capacidad Maxima:");
-		lblCapacidadMaxima.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblCapacidadMaxima.setBounds(12, 60, 118, 16);
-		panel_1.add(lblCapacidadMaxima);
-		
-		lblTarifaPorPersona = new JLabel("Tarifa por persona por noche:");
-		lblTarifaPorPersona.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblTarifaPorPersona.setBounds(12, 80, 180, 16);
-		panel_1.add(lblTarifaPorPersona);
-		
-		lblFechaEntrada_1 = new JLabel("Fecha Entrada:");
-		lblFechaEntrada_1.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblFechaEntrada_1.setBounds(12, 100, 94, 16);
-		panel_1.add(lblFechaEntrada_1);
-		
-		lblFechaSalida_1 = new JLabel("Fecha Salida:");
-		lblFechaSalida_1.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblFechaSalida_1.setBounds(12, 120, 83, 16);
-		panel_1.add(lblFechaSalida_1);
-		
-		lblCantidadDePersonas = new JLabel("Cantidad de Personas:");
-		lblCantidadDePersonas.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblCantidadDePersonas.setBounds(235, 20, 135, 16);
-		panel_1.add(lblCantidadDePersonas);
-		
-		lblCantidadDeNoches = new JLabel("Cantidad de Noches:");
-		lblCantidadDeNoches.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblCantidadDeNoches.setBounds(235, 40, 118, 16);
-		panel_1.add(lblCantidadDeNoches);
-		
-		lblCostoPorNoche = new JLabel("Costo por Noche:");
-		lblCostoPorNoche.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblCostoPorNoche.setBounds(235, 60, 107, 16);
-		panel_1.add(lblCostoPorNoche);
-		
-		lblCostoTotalHospedaje = new JLabel("Costo Total Hospedaje:");
-		lblCostoTotalHospedaje.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblCostoTotalHospedaje.setBounds(235, 80, 135, 16);
-		panel_1.add(lblCostoTotalHospedaje);
-		
-		btnReservar = new JButton("Reservar");
-		btnReservar.setBounds(235, 120, 86, 25);
-		panel_1.add(btnReservar);
-		
-		btnCancelar = new JButton("Cancelar");
-		btnCancelar.setBounds(333, 120, 85, 25);
-		panel_1.add(btnCancelar);
-		
+		lblHabitacion_1.setForeground(SystemColor.desktop);
+		lblHabitacion_1.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblHabitacion_1.setBounds(12, 30, 90, 16);
+		panelFinalizarReservacion.add(lblHabitacion_1);
+
 		lblHabiResultado = new JLabel("");
-		lblHabiResultado.setBounds(78, 39, 56, 16);
-		panel_1.add(lblHabiResultado);
-		
+		lblHabiResultado.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		lblHabiResultado.setForeground(SystemColor.desktop);
+		lblHabiResultado.setBounds(89, 30, 100, 16);
+		panelFinalizarReservacion.add(lblHabiResultado);
+
+		lblCapacidadMaxima = new JLabel("Capacidad Maxima:");
+		lblCapacidadMaxima.setForeground(SystemColor.desktop);
+		lblCapacidadMaxima.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblCapacidadMaxima.setBounds(12, 50, 132, 16);
+		panelFinalizarReservacion.add(lblCapacidadMaxima);
+
 		lblCapacidadR = new JLabel("0");
-		lblCapacidadR.setBounds(124, 59, 56, 16);
-		panel_1.add(lblCapacidadR);
-		
+		lblCapacidadR.setForeground(SystemColor.desktop);
+		lblCapacidadR.setBounds(140, 50, 56, 16);
+		panelFinalizarReservacion.add(lblCapacidadR);
+
+		lblTarifaPorPersona = new JLabel("Tarifa por persona por noche:");
+		lblTarifaPorPersona.setForeground(SystemColor.desktop);
+		lblTarifaPorPersona.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblTarifaPorPersona.setBounds(12, 70, 200, 16);
+		panelFinalizarReservacion.add(lblTarifaPorPersona);
+
 		lblTarifaR = new JLabel("");
-		lblTarifaR.setBounds(181, 79, 48, 16);
-		panel_1.add(lblTarifaR);
+		lblTarifaR.setForeground(SystemColor.desktop);
+		lblTarifaR.setBounds(205, 70, 60, 16);
+		panelFinalizarReservacion.add(lblTarifaR);
+
+		lblFechaEntrada_1 = new JLabel("Fecha Entrada:");
+		lblFechaEntrada_1.setForeground(SystemColor.desktop);
+		lblFechaEntrada_1.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblFechaEntrada_1.setBounds(12, 90, 200, 16);
+		panelFinalizarReservacion.add(lblFechaEntrada_1);
+
+		lblFechaSalida_1 = new JLabel("Fecha Salida:");
+		lblFechaSalida_1.setForeground(SystemColor.desktop);
+		lblFechaSalida_1.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblFechaSalida_1.setBounds(12, 110, 177, 16);
+		panelFinalizarReservacion.add(lblFechaSalida_1);
+
+		// ---- Columna derecha ----
+		lblCantidadDePersonas = new JLabel("Cantidad de Personas:");
+		lblCantidadDePersonas.setForeground(SystemColor.desktop);
+		lblCantidadDePersonas.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblCantidadDePersonas.setBounds(315, 30, 217, 16);
+		panelFinalizarReservacion.add(lblCantidadDePersonas);
+
+		lblCantidadDeNoches = new JLabel("Cantidad de Noches:");
+		lblCantidadDeNoches.setForeground(SystemColor.desktop);
+		lblCantidadDeNoches.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblCantidadDeNoches.setBounds(315, 50, 194, 16);
+		panelFinalizarReservacion.add(lblCantidadDeNoches);
+
+		lblCostoPorNoche = new JLabel("Costo por Noche:");
+		lblCostoPorNoche.setForeground(SystemColor.desktop);
+		lblCostoPorNoche.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblCostoPorNoche.setBounds(315, 70, 194, 16);
+		panelFinalizarReservacion.add(lblCostoPorNoche);
+
+		lblCostoTotalHospedaje = new JLabel("Costo Total Hospedaje:");
+		lblCostoTotalHospedaje.setForeground(SystemColor.desktop);
+		lblCostoTotalHospedaje.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblCostoTotalHospedaje.setBounds(315, 90, 231, 16);
+		panelFinalizarReservacion.add(lblCostoTotalHospedaje);
+
+		btnReservar = new JButton("Reservar");
+		btnReservar.setBounds(315, 134, 86, 25);
+		panelFinalizarReservacion.add(btnReservar);
+
+		btnCancelar = new JButton("Cancelar");
+		btnCancelar.setBounds(413, 134, 85, 25);
+		panelFinalizarReservacion.add(btnCancelar);
 	}
 
 	public JDateChooser getDtFechaEntrada() {
@@ -209,7 +231,16 @@ public class Create extends JPanel {
 	public JLabel getLblFechaEntrada() {
 		return lblFechaEntrada;
 	}
-//s
+	
+public JSpinner getSpinnerPersonas() {
+		return spinnerPersonas;
+	}
+
+	public void setSpinnerPersonas(JSpinner spinnerPersonas) {
+		this.spinnerPersonas = spinnerPersonas;
+	}
+
+	//s
 	public void setLblFechaEntrada(JLabel lblFechaEntrada) {
 		this.lblFechaEntrada = lblFechaEntrada;
 	}
@@ -230,13 +261,7 @@ public class Create extends JPanel {
 		this.txtCliente = txtCliente;
 	}
 
-	public JTextField getTxtPersonas() {
-		return txtPersonas;
-	}
-
-	public void setTxtPersonas(JTextField txtPersonas) {
-		this.txtPersonas = txtPersonas;
-	}
+	
 
 	public JLabel getLblFechaEntrada_1() {
 		return lblFechaEntrada_1;
@@ -270,9 +295,52 @@ public class Create extends JPanel {
 		this.btnCancelar = btnCancelar;
 	}
 
-	
+	public JLabel getLblHabiResultado() {
+		return lblHabiResultado;
+	}
 
-	
+	public void setLblHabiResultado(JLabel lblHabiResultado) {
+		this.lblHabiResultado = lblHabiResultado;
+	}
+
+	public JLabel getLblCapacidadR() {
+		return lblCapacidadR;
+	}
+
+//jaja
+	public void setLblCapacidadR(JLabel lblCapacidadR) {
+		this.lblCapacidadR = lblCapacidadR;
+	}
+
+	public JLabel getLblTarifaR() {
+		return lblTarifaR;
+	}
+
+	public void setLblTarifaR(JLabel lblTarifaR) {
+		this.lblTarifaR = lblTarifaR;
 	}
 	
-	
+	public JLabel getLblDisponible() {
+	    return lblDisponible;
+	}
+
+	public JLabel getLblCapacidad() {
+	    return lblCapacidad;
+	}
+
+	public JLabel getLblCantidadDePersonas() {
+	    return lblCantidadDePersonas;
+	}
+
+	public JLabel getLblCantidadDeNoches() {
+	    return lblCantidadDeNoches;
+	}
+
+	public JLabel getLblCostoPorNoche() {
+	    return lblCostoPorNoche;
+	}
+
+	public JLabel getLblCostoTotalHospedaje() {
+	    return lblCostoTotalHospedaje;
+	}
+}

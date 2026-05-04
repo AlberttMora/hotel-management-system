@@ -1,9 +1,6 @@
-
 package com.gestionhoteleria.mvc.views;
 
 import java.awt.BorderLayout;
-import java.awt.EventQueue;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
@@ -11,16 +8,10 @@ import java.awt.Dimension;
 import java.awt.Color;
 import javax.swing.UIManager;
 import javax.swing.JButton;
-import javax.swing.border.BevelBorder;
-import javax.swing.border.CompoundBorder;
-import javax.swing.border.EtchedBorder;
-import javax.swing.border.TitledBorder;
-import javax.swing.JTextField;
 import java.awt.Font;
 import javax.swing.border.LineBorder;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.SwingConstants;
 
 public class ViewPrincipal extends JFrame {
 
@@ -43,7 +34,7 @@ public class ViewPrincipal extends JFrame {
 	 */
 	public ViewPrincipal() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 720, 520);
+		setBounds(100, 100, 950, 650);
 		contentPane = new JPanel();
 		contentPane.setBackground(UIManager.getColor("Button.light"));
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -60,22 +51,19 @@ public class ViewPrincipal extends JFrame {
 		btnNuevaReservacion.setAutoscrolls(true);
 		btnNuevaReservacion.setBackground(UIManager.getColor("Button.light"));
 		btnNuevaReservacion.setBorderPainted(false);
-		btnNuevaReservacion.setBorder(new LineBorder(new Color(105, 105, 105), 16));
-		btnNuevaReservacion.setBounds(12, 13, 141, 25);
+		btnNuevaReservacion.setBounds(12, 13, 151, 36);
 		pnlMenu.add(btnNuevaReservacion);
 		
 		btnReservaciones = new JButton("Reservaciones");
 		btnReservaciones.setBackground(UIManager.getColor("Button.light"));
 		btnReservaciones.setBorderPainted(false);
-		btnReservaciones.setBorder(new LineBorder(new Color(160, 160, 160), 16));
-		btnReservaciones.setBounds(12, 51, 115, 25);
+		btnReservaciones.setBounds(12, 63, 121, 36);
 		pnlMenu.add(btnReservaciones);
 		
 		btnReportes = new JButton("Reportes");
 		btnReportes.setBorderPainted(false);
-		btnReportes.setBorder(new LineBorder(UIManager.getColor("Button.shadow"), 16));
 		btnReportes.setBackground(UIManager.getColor("Button.light"));
-		btnReportes.setBounds(12, 89, 97, 25);
+		btnReportes.setBounds(12, 113, 97, 36);
 		pnlMenu.add(btnReportes);
 		
 		pnlContenido = new JPanel();
@@ -86,14 +74,16 @@ public class ViewPrincipal extends JFrame {
 		pnlHeader = new JPanel();
 		pnlHeader.setPreferredSize(new Dimension(10, 35));
 		pnlHeader.setBackground(UIManager.getColor("Button.disabledForeground"));
-		pnlContenido.add(pnlHeader, BorderLayout.NORTH);
-		
+		pnlContenido.add(pnlHeader, BorderLayout.NORTH);	
 		lblTituloSeccion = new JLabel("Hotel La Cricka de Marta");
-		lblTituloSeccion.setForeground(Color.WHITE);
+		lblTituloSeccion.setForeground(Color.BLACK);
 		lblTituloSeccion.setFont(new Font("Tahoma", Font.BOLD, 17));
 		pnlHeader.add(lblTituloSeccion);
-		
-		
+	}
+	
+	public void init() { 
+		setLocationRelativeTo(null);
+		setVisible(true);
 	}
 	public JButton getBtnNuevaReservacion() {
 		return btnNuevaReservacion;
@@ -110,24 +100,22 @@ public class ViewPrincipal extends JFrame {
 	public JButton getBtnReportes() {
 		return btnReportes;
 	}
+	
 	public void setBtnReportes(JButton btnReportes) {
 		this.btnReportes = btnReportes;
 	}
 	// metodos para poder cambiar los jpanel y cambiar el titulo del encabezado 
-
-    public void cambiarPanel(JPanel panelRecibido, String textoTitulo) {
+    public void setContenido(JPanel panelRecibido, String textoTitulo) {
         lblTituloSeccion.setText(" " + textoTitulo); //titulo
         
         pnlContenido.removeAll(); 
-        pnlContenido.add(panelRecibido, BorderLayout.CENTER); 
-        
+        pnlContenido.add(pnlHeader, BorderLayout.NORTH);
+        pnlContenido.add(panelRecibido, BorderLayout.CENTER);   
+        pnlContenido.revalidate(); 
         pnlContenido.repaint();
-        pnlContenido.revalidate();
     }
-
  //los tqm, buenas noches
     public void mostrarMensaje(String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, "Hotel la Cricka", JOptionPane.INFORMATION_MESSAGE);
     }
-
 }

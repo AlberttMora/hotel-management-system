@@ -15,6 +15,10 @@ import javax.swing.JLabel;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.table.DefaultTableModel;
+
+import com.gestionhoteleria.mvc.models.ListaCategorias;
+import com.gestionhoteleria.mvc.models.Reservacion;
+
 import javax.swing.border.LineBorder;
 import java.awt.Color;
 
@@ -23,10 +27,11 @@ import javax.swing.border.EmptyBorder;
 
 import java.awt.GridLayout;
 import java.awt.Font;
+import javax.swing.border.TitledBorder;
+import javax.swing.JSpinner;
 
 public class AlimentosReservacion extends JPanel {
 
-	// Labels de datos de la reservación
 	private JLabel lblId;
 	private JLabel lblCliente;
 	private JLabel lblHabitacion;
@@ -35,183 +40,203 @@ public class AlimentosReservacion extends JPanel {
 	private JLabel lblEntrada;
 	private JLabel lblSalida;
 
-	// Campos del formulario de alimentos
 	private JComboBox<String> cbCategoria;
 	private JComboBox<String> cbAlimento;
-	private JTextField txtCantidad;
 	private JLabel lblSubtotalValor;
 	private JTable tableAlimentos;
 	private DefaultTableModel modeloTabla;
 	private JButton btnAgregar;
 	private JButton btnEliminar;
 
-	// Panel inferior
 	private JLabel lblTotalValor;
 	private JButton btnGuardar;
 	private JButton btnCancelar;
+	private JSpinner spinnerCantidad;
+	private JLabel lblCant;
+	private JLabel lblAli;
+	private JLabel lblCat;
+	private JLabel lblGestion;
+	private JScrollPane scroll;
+	private JPanel panelEliminar;
 
 	public AlimentosReservacion() {
 		setBackground(Color.WHITE);
-		setLayout(new BorderLayout(0, 0));
+		setLayout(null);
 
-		// ====================== PANEL PRINCIPAL ======================
-		JPanel panelPrincipal = new JPanel(new BorderLayout(30, 20));
+		JPanel panelPrincipal = new JPanel();
+		panelPrincipal.setBounds(0, 0, 722, 496);
 		panelPrincipal.setBackground(Color.WHITE);
 		panelPrincipal.setBorder(new EmptyBorder(20, 30, 20, 30));
-		add(panelPrincipal, BorderLayout.CENTER);
+		add(panelPrincipal);
+		panelPrincipal.setLayout(null);
 
-		// Panel superior: dos columnas
 		JPanel panelSuperior = new JPanel(new GridLayout(1, 2, 30, 0));
+		panelSuperior.setBounds(30, 20, 636, 359);
 		panelSuperior.setOpaque(false);
-		panelPrincipal.add(panelSuperior, BorderLayout.CENTER);
+		panelPrincipal.add(panelSuperior);
 
-		// ====================== PANEL IZQUIERDO - DATOS DE LA RESERVACIÓN
-		// ======================
-		JPanel panelDatos = new JPanel(new BorderLayout());
+		JPanel panelDatos = new JPanel();
 		panelDatos.setBorder(new LineBorder(new Color(180, 180, 180)));
 		panelDatos.setBackground(Color.WHITE);
 		panelSuperior.add(panelDatos);
 
 		JPanel panelDatosInterior = new JPanel();
+		panelDatosInterior.setBounds(1, 1, 283, 357);
+		panelDatosInterior.setForeground(Color.BLACK);
 		panelDatosInterior.setLayout(new BoxLayout(panelDatosInterior, BoxLayout.Y_AXIS));
 		panelDatosInterior.setBorder(new EmptyBorder(25, 30, 25, 30));
 		panelDatosInterior.setBackground(Color.WHITE);
 
 		JLabel lblTituloDatos = new JLabel("Datos de la Reservación");
-		lblTituloDatos.setFont(new Font("Tahoma", Font.BOLD, 18));
+		lblTituloDatos.setForeground(Color.BLACK);
+		lblTituloDatos.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblTituloDatos.setAlignmentX(Component.LEFT_ALIGNMENT);
 		panelDatosInterior.add(lblTituloDatos);
-
 		panelDatosInterior.add(Box.createVerticalStrut(25));
 
 		lblId = new JLabel("ID: ");
 		lblCliente = new JLabel("Cliente: ");
-		lblHabitacion = new JLabel("Habitación: ");
+		lblHabitacion = new JLabel("Habitacion: ");
 		lblCapacidad = new JLabel("Capacidad Máxima: ");
 		lblTarifa = new JLabel("Tarifa por persona por noche: ");
 		lblEntrada = new JLabel("Fecha de Entrada: ");
 		lblSalida = new JLabel("Fecha de Salida: ");
 
 		JLabel[] infoLabels = { lblId, lblCliente, lblHabitacion, lblCapacidad, lblTarifa, lblEntrada, lblSalida };
-
 		for (JLabel label : infoLabels) {
 			label.setFont(new Font("Tahoma", Font.BOLD, 14));
 			label.setAlignmentX(Component.LEFT_ALIGNMENT);
 			panelDatosInterior.add(label);
 			panelDatosInterior.add(Box.createVerticalStrut(8));
 		}
+		panelDatos.setLayout(null);
 
-		panelDatos.add(panelDatosInterior, BorderLayout.CENTER);
+		panelDatos.add(panelDatosInterior);
 
-		// ====================== PANEL DERECHO - GESTIONAR ALIMENTOS
-		// ======================
-		JPanel panelGestion = new JPanel(new BorderLayout());
+		JPanel panelGestion = new JPanel();
 		panelGestion.setBorder(new LineBorder(new Color(180, 180, 180)));
 		panelGestion.setBackground(Color.WHITE);
 		panelSuperior.add(panelGestion);
+		panelGestion.setLayout(null);
 
-		// Formulario (null layout para posicionamiento preciso)
 		JPanel pnlForm = new JPanel(null);
+		pnlForm.setBounds(1, 1, 302, 240);
 		pnlForm.setBackground(Color.WHITE);
-		pnlForm.setPreferredSize(new Dimension(0, 255));
+		pnlForm.setPreferredSize(new Dimension(0, 240));
 
-		JLabel lblGestion = new JLabel("Gestionar Alimentos");
-		lblGestion.setFont(new Font("Tahoma", Font.BOLD, 18));
-		lblGestion.setBounds(25, 20, 250, 30);
+		lblGestion = new JLabel("Gestionar Alimentos");
+		lblGestion.setForeground(Color.BLACK);
+		lblGestion.setFont(new Font("Tahoma", Font.BOLD, 15));
+		lblGestion.setBounds(15, 15, 250, 30);
 		pnlForm.add(lblGestion);
 
-		JLabel lblCat = new JLabel("Categoría");
-		lblCat.setBounds(25, 70, 90, 25);
+		lblCat = new JLabel("Categoria");
+		lblCat.setForeground(Color.BLACK);
+		lblCat.setBounds(15, 60, 80, 25);
 		pnlForm.add(lblCat);
 		cbCategoria = new JComboBox<>();
-		cbCategoria.setBounds(130, 68, 231, 28);
+		cbCategoria.setBounds(100, 58, 165, 25);
 		pnlForm.add(cbCategoria);
 
-		JLabel lblAli = new JLabel("Alimento");
-		lblAli.setBounds(25, 110, 90, 25);
+		lblAli = new JLabel("Alimento");
+		lblAli.setForeground(Color.BLACK);
+		lblAli.setBounds(15, 95, 80, 25);
 		pnlForm.add(lblAli);
 		cbAlimento = new JComboBox<>();
-		cbAlimento.setBounds(130, 108, 231, 28);
+		cbAlimento.setBounds(100, 93, 165, 25);
 		pnlForm.add(cbAlimento);
 
-		JLabel lblCant = new JLabel("Cantidad");
-		lblCant.setBounds(25, 150, 90, 25);
+		lblCant = new JLabel("Cantidad");
+		lblCant.setForeground(Color.BLACK);
+		lblCant.setBounds(15, 130, 80, 25);
 		pnlForm.add(lblCant);
-		txtCantidad = new JTextField();
-		txtCantidad.setBounds(130, 148, 231, 28);
-		pnlForm.add(txtCantidad);
 
 		lblSubtotalValor = new JLabel("Subtotal: 0");
-		lblSubtotalValor.setFont(new Font("Tahoma", Font.BOLD, 17));
-		lblSubtotalValor.setBounds(25, 195, 180, 30);
+		lblSubtotalValor.setForeground(Color.BLACK);
+		lblSubtotalValor.setFont(new Font("Tahoma", Font.BOLD, 14));
+		lblSubtotalValor.setBounds(15, 170, 150, 28);
 		pnlForm.add(lblSubtotalValor);
 
 		btnAgregar = new JButton("Agregar");
-		btnAgregar.setBounds(221, 195, 140, 35);
+		btnAgregar.setForeground(Color.BLACK);
+		btnAgregar.setBounds(155, 170, 110, 30);
 		btnAgregar.setBackground(new Color(220, 220, 220));
 		pnlForm.add(btnAgregar);
 
-		panelGestion.add(pnlForm, BorderLayout.NORTH);
+		panelGestion.add(pnlForm);
+		
+		spinnerCantidad = new JSpinner();
+		spinnerCantidad.setBounds(100, 131, 165, 22);
+		pnlForm.add(spinnerCantidad);
 
-		// Tabla de alimentos agregados
 		JPanel panelTabla = new JPanel(new BorderLayout());
-		panelTabla.setBorder(new EmptyBorder(10, 20, 10, 20));
+		panelTabla.setBounds(1, 241, 302, 71);
+		panelTabla.setBorder(new EmptyBorder(5, 15, 5, 15));
 		panelTabla.setOpaque(false);
 
-		modeloTabla = new DefaultTableModel(new Object[][] {}, new String[] { "ID", "Alimento", "Cantidad" }) {
+		modeloTabla = new DefaultTableModel(new Object[][] {}, new String[] { "ID", "Alimento", "Precio" }) {
 			@Override
 			public boolean isCellEditable(int row, int column) {
 				return false;
 			}
 		};
 		tableAlimentos = new JTable(modeloTabla);
-		tableAlimentos.setRowHeight(26);
+		tableAlimentos.setRowHeight(24);
+		tableAlimentos.setBackground(Color.WHITE);
+		tableAlimentos.setForeground(Color.BLACK);
 		tableAlimentos.getTableHeader().setBackground(new Color(200, 200, 200));
+		tableAlimentos.getTableHeader().setForeground(Color.BLACK);
 
-		JScrollPane scroll = new JScrollPane(tableAlimentos);
+		scroll = new JScrollPane(tableAlimentos);
+		scroll.setForeground(Color.BLACK);
+		scroll.setPreferredSize(new Dimension(0, 120));
 		panelTabla.add(scroll, BorderLayout.CENTER);
-		panelGestion.add(panelTabla, BorderLayout.CENTER);
+		panelGestion.add(panelTabla);
 
-		// Botón Eliminar
-		JPanel panelEliminar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 20, 10));
+		panelEliminar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 8));
+		panelEliminar.setBounds(1, 312, 302, 46);
 		panelEliminar.setOpaque(false);
 		btnEliminar = new JButton("Eliminar");
-		btnEliminar.setPreferredSize(new Dimension(120, 35));
+		btnEliminar.setForeground(Color.BLACK);
+		btnEliminar.setPreferredSize(new Dimension(110, 30));
 		btnEliminar.setBackground(new Color(220, 220, 220));
 		panelEliminar.add(btnEliminar);
-		panelGestion.add(panelEliminar, BorderLayout.SOUTH);
+		panelGestion.add(panelEliminar);
 
-		// ====================== PANEL INFERIOR - TOTAL ======================
-		JPanel panelSouth = new JPanel(new BorderLayout());
+		JPanel panelSouth = new JPanel();
+		panelSouth.setBounds(30, 399, 636, 77);
 		panelSouth.setBackground(Color.WHITE);
 		panelSouth.setBorder(
-				new CompoundBorder(new EmptyBorder(15, 30, 20, 30), new LineBorder(new Color(180, 180, 180))));
-		panelPrincipal.add(panelSouth, BorderLayout.SOUTH);
+				new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
+		panelPrincipal.add(panelSouth);
+		panelSouth.setLayout(null);
 
-		// Label total (izquierda)
 		lblTotalValor = new JLabel("Total Alimentos: 0");
-		lblTotalValor.setFont(new Font("Tahoma", Font.BOLD, 24));
+		lblTotalValor.setForeground(Color.BLACK);
+		lblTotalValor.setBounds(1, 1, 251, 75);
+		lblTotalValor.setFont(new Font("Tahoma", Font.BOLD, 15));
 		lblTotalValor.setBorder(new EmptyBorder(0, 20, 0, 0));
-		panelSouth.add(lblTotalValor, BorderLayout.WEST);
+		panelSouth.add(lblTotalValor);
 
-		// Botones Guardar / Cancelar (derecha)
 		JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 20));
+		panelBotones.setBounds(329, 1, 307, 75);
 		panelBotones.setOpaque(false);
 
 		btnGuardar = new JButton("Guardar");
-		btnGuardar.setPreferredSize(new Dimension(130, 38));
+		btnGuardar.setForeground(Color.BLACK);
+		btnGuardar.setPreferredSize(new Dimension(120, 35));
 		btnGuardar.setBackground(new Color(220, 220, 220));
 		panelBotones.add(btnGuardar);
 
 		btnCancelar = new JButton("Cancelar");
-		btnCancelar.setPreferredSize(new Dimension(130, 38));
+		btnCancelar.setForeground(Color.BLACK);
+		btnCancelar.setPreferredSize(new Dimension(120, 35));
 		btnCancelar.setBackground(new Color(220, 220, 220));
 		panelBotones.add(btnCancelar);
 
-		panelSouth.add(panelBotones, BorderLayout.EAST);
+		panelSouth.add(panelBotones);
 	}
 
-	// ====================== SETTERS ======================
 	public void setId(String val) {
 		lblId.setText("ID: " + val);
 	}
@@ -248,7 +273,6 @@ public class AlimentosReservacion extends JPanel {
 		lblTotalValor.setText("Total Alimentos: " + val);
 	}
 
-	// ====================== GETTERS ======================
 	public JComboBox<String> getCbCategoria() {
 		return cbCategoria;
 	}
@@ -257,12 +281,16 @@ public class AlimentosReservacion extends JPanel {
 		return cbAlimento;
 	}
 
-	public JTextField getTxtCantidad() {
-		return txtCantidad;
-	}
-
 	public JTable getTableAlimentos() {
 		return tableAlimentos;
+	}
+
+	public JSpinner getSpinnerCantidad() {
+		return spinnerCantidad;
+	}
+
+	public void setSpinnerCantidad(JSpinner spinnerCantidad) {
+		this.spinnerCantidad = spinnerCantidad;
 	}
 
 	public DefaultTableModel getModeloTabla() {
@@ -283,5 +311,10 @@ public class AlimentosReservacion extends JPanel {
 
 	public JButton getBtnCancelar() {
 		return btnCancelar;
+	}
+
+	public void cargarDatos(Reservacion reservacionActiva, ListaCategorias categorias) {
+		// TODO Auto-generated method stub
+		
 	}
 }

@@ -1,6 +1,7 @@
 package com.gestionhoteleria.mvc.models;
 
 import java.util.Date;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 
 public class ListaReservaciones {
@@ -13,15 +14,14 @@ public class ListaReservaciones {
         contadorId = 1;
     }
 
-    //STORE
+    // STORE
     public void store(Reservacion item) {
         item.setId(contadorId++);
         lista.add(item);
     }
 
-    //FIND
+    // FIND
     public Reservacion find(int id) {
-        // [AM] - simplificado: eliminada variable intermedia, retorna directo
         for (Reservacion r : lista) {
             if (r.getId() == id) {
                 return r;
@@ -30,7 +30,7 @@ public class ListaReservaciones {
         return null;
     }
 
-    //DESTROY
+    // DESTROY
     public void destroy(int id) {
         Reservacion item = find(id);
         if (item != null) {
@@ -39,47 +39,45 @@ public class ListaReservaciones {
     }
 
     public Object[][] getData() {
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         Object[][] data = new Object[lista.size()][7];
         int i = 0;
         for (Reservacion item : lista) {
             data[i][0] = item.getId();
             data[i][1] = item.getNombreCliente();
-            data[i][2] = item.getHabitacion().getNombre(); // [AM] - corregido: mostraba objeto, ahora muestra nombre
-            data[i][3] = item.getFechaEntrada();
-            data[i][4] = item.getFechaSalida();
+            data[i][2] = item.getHabitacion().getNombre();
+            data[i][3] = sdf.format(item.getFechaEntrada());
+            data[i][4] = sdf.format(item.getFechaSalida());
             data[i][5] = item.getCantPersonas();
-            data[i][6] = item.getCantNoches();             // [AM] - corregido: mostraba objeto alimentos, ahora muestra noches
+            data[i][6] = item.getCantNoches();
             i++;
         }
         return data;
     }
 
-    // [AM] - agregado: columnas para la JTable
     public String[] getColumns() {
-        return new String[]{"ID", "Cliente", "Habitación", "Entrada", "Salida", "Personas", "Noches"};
+        return new String[]{"ID", "Cliente", "Habitaci\u00f3n", "Entrada", "Salida", "Personas", "Noches"};
     }
-    
-    // Retorna las columnas para el reporte de clientes frecuentes
+
     public String[] getColumnsClientes() {
         return new String[]{"Cliente", "Reservaciones"};
     }
 
-    // Retorna las columnas para el reporte de alimentos mas consumidos
     public String[] getColumnsAlimentos() {
-        return new String[]{"ID", "Alimento", "Cantidad"};
+        // se reemplaza "ID" por "#"
+        // ListaAlimentos empieza en 1 en cada reservacion, no es un ID global unico.
+        return new String[]{"#", "Alimento", "Cantidad"};
     }
 
-    // [AM] - agregado: retorna cantidad de reservaciones
     public int getSize() {
         return lista.size();
     }
 
-    //GET ALL
     public ArrayList<Reservacion> getAll() {
         return lista;
     }
 
-    // [AM] - agregado: metodo auxiliar para obtener el indice del valor maximo
+    // Metodo auxiliar para obtener el indice del valor maximo
     private int getIndiceMayor(ArrayList<Integer> conteo) {
         int maximo = -1;
         int posicion = -1;
@@ -92,7 +90,7 @@ public class ListaReservaciones {
         return posicion;
     }
 
-  //TOP CLIENTES
+    // TOP CLIENTES
     public Object[][] topClientes(int n) {
         ArrayList<String> clientes = new ArrayList<>();
         ArrayList<Integer> conteo = new ArrayList<>();
@@ -108,7 +106,7 @@ public class ListaReservaciones {
             }
         }
 
-        Object[][] resultado = new Object[Math.min(n, clientes.size())][2]; // [AM] Math.min para no crear mal el tamano
+        Object[][] resultado = new Object[Math.min(n, clientes.size())][2];
         for (int i = 0; i < resultado.length; i++) {
             int posicion = getIndiceMayor(conteo);
             resultado[i][0] = clientes.get(posicion);
@@ -118,10 +116,12 @@ public class ListaReservaciones {
         return resultado;
     }
 
-  //TOP ALIMENTOS
+    // TOP ALIMENTOS
+    // Corregido en lugar de guardar el ID local (que no es unico entre
+    // reservaciones distintas), se asigna un numero de orden (1, 2, 3...) al
+    // armar el resultado final, que es lo que realmente se muestra en la tabla.
     public Object[][] topAlimentos(int n) {
         ArrayList<String> alimentos = new ArrayList<>();
-        ArrayList<Integer> ids = new ArrayList<>();
         ArrayList<Integer> conteo = new ArrayList<>();
 
         for (Reservacion r : lista) {
@@ -129,7 +129,6 @@ public class ListaReservaciones {
                 int index = alimentos.indexOf(a.getNombre());
                 if (index == -1) {
                     alimentos.add(a.getNombre());
-                    ids.add(a.getId());
                     conteo.add(1);
                 } else {
                     conteo.set(index, conteo.get(index) + 1);
@@ -137,18 +136,18 @@ public class ListaReservaciones {
             }
         }
 
-        Object[][] resultado = new Object[Math.min(n, alimentos.size())][3]; 
+        Object[][] resultado = new Object[Math.min(n, alimentos.size())][3];
         for (int i = 0; i < resultado.length; i++) {
             int posicion = getIndiceMayor(conteo);
-            resultado[i][0] = ids.get(posicion);
+            resultado[i][0] = i + 1;                     // numero de orden (1, 2, 3...)
             resultado[i][1] = alimentos.get(posicion);
             resultado[i][2] = conteo.get(posicion);
             conteo.set(posicion, -1);
         }
         return resultado;
     }
-    
-  //VENTAS POR RANGO
+
+    // VENTAS POR RANGO
     public Object[] ventasPorRango(Date inicio, Date fin) {
         int totalReservaciones = 0;
         double totalHospedaje = 0;
@@ -165,7 +164,7 @@ public class ListaReservaciones {
         return new Object[]{totalReservaciones, totalHospedaje, totalAlimentos};
     }
 
-    // [AM] - agregado: auxiliar para calcular el total de alimentos de una reservacion
+    // Auxiliar: calcula el total de alimentos de una reservacion
     private double calcularTotalAlimentos(Reservacion r) {
         double total = 0;
         for (Alimento a : r.getAlimentos().getAll()) {
@@ -173,8 +172,8 @@ public class ListaReservaciones {
         }
         return total;
     }
-    
-    // [AM] - agregado: verifica si una habitacion esta disponible en el rango de fechas dado
+
+    // Verifica si una habitacion esta disponible en el rango de fechas dado
     public boolean estaDisponible(Habitacion habitacion, Date fechaEntrada, Date fechaSalida) {
         for (Reservacion r : lista) {
             if (r.getHabitacion().getId() == habitacion.getId()) {

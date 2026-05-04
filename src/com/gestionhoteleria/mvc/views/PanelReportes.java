@@ -4,20 +4,26 @@ import javax.swing.JPanel;
 import java.awt.Color;
 import javax.swing.JTable;
 import javax.swing.border.TitledBorder;
+import javax.swing.table.DefaultTableModel;
+
 import java.awt.BorderLayout;
 import javax.swing.JScrollPane;
 import java.awt.Font;
 import javax.swing.UIManager;
-import java.awt.SystemColor;
 import javax.swing.JLabel;
 import com.toedter.calendar.JDateChooser;
 import javax.swing.JButton;
-import javax.swing.border.MatteBorder;
 import javax.swing.border.LineBorder;
-import java.awt.Dimension;
+import java.awt.SystemColor;
 
 public class PanelReportes extends JPanel {
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	private JTable tableClientes;
+	private DefaultTableModel modeloClientes; //[AM] faltaban los modelos
+	private DefaultTableModel modeloAlimentos;
 	private JTable tableAlimentos;
 	private JPanel panelInferior;
 	private JLabel lblReservaciones;
@@ -48,7 +54,7 @@ public class PanelReportes extends JPanel {
 		pnlClientes = new JPanel();
 		pnlClientes.setBackground(Color.WHITE);
 		pnlClientes.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Clientes Frecuentes", TitledBorder.CENTER, TitledBorder.BELOW_TOP, null, new Color(0, 0, 0)));
-		pnlClientes.setBounds(27, 29, 181, 148);
+		pnlClientes.setBounds(27, 13, 327, 242);
 		add(pnlClientes);
 		pnlClientes.setLayout(new BorderLayout(0, 0));
 		
@@ -63,7 +69,7 @@ public class PanelReportes extends JPanel {
 		pnlAlimentos.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 13));
 		pnlAlimentos.setBackground(Color.WHITE);
 		pnlAlimentos.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Alimentos Mas Consumidos", TitledBorder.CENTER, TitledBorder.BELOW_TOP, null, new Color(0, 0, 0)));
-		pnlAlimentos.setBounds(268, 29, 181, 148);
+		pnlAlimentos.setBounds(377, 13, 327, 242);
 		add(pnlAlimentos);
 		pnlAlimentos.setLayout(new BorderLayout(0, 0));
 		
@@ -73,75 +79,91 @@ public class PanelReportes extends JPanel {
 		tableAlimentos = new JTable();
 		scrollPane_1.setViewportView(tableAlimentos);
 		
+		modeloClientes = new DefaultTableModel();
+		tableClientes.setModel(modeloClientes);
+
+		modeloAlimentos = new DefaultTableModel();
+		tableAlimentos.setModel(modeloAlimentos);
+		
 		panelInferior = new JPanel();
-		panelInferior.setBackground(Color.WHITE);
-		panelInferior.setFont(new Font("Arial", Font.BOLD, 14));
+		panelInferior.setBackground(SystemColor.text);
+		panelInferior.setFont(new Font("Arial", Font.BOLD, 17));
 		panelInferior.setForeground(new Color(0, 0, 0));
 		panelInferior.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Ventas Totales", TitledBorder.LEADING, TitledBorder.BELOW_TOP, null, new Color(0, 0, 0)));
-		panelInferior.setBounds(25, 232, 429, 127);
+		panelInferior.setBounds(27, 281, 679, 215);
 		add(panelInferior);
 		panelInferior.setLayout(null);
 		
-		lblDesde = new JLabel("Desde:");
-		lblDesde.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblDesde.setBounds(12, 29, 56, 16);
+		lblDesde = new JLabel("Fecha inicio:");
+		lblDesde.setForeground(Color.BLACK);
+		lblDesde.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblDesde.setBounds(12, 61, 78, 16);
 		panelInferior.add(lblDesde);
 		
-		lblHasta = new JLabel("Hasta:");
-		lblHasta.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblHasta.setBounds(12, 58, 56, 16);
+		lblHasta = new JLabel("Fecha fin:");
+		lblHasta.setForeground(Color.BLACK);
+		lblHasta.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblHasta.setBounds(12, 104, 69, 16);
 		panelInferior.add(lblHasta);
 		
 		dtFechaInicio = new JDateChooser();
-		dtFechaInicio.setBounds(57, 29, 95, 16);
+		dtFechaInicio.setBounds(93, 59, 112, 20);
 		panelInferior.add(dtFechaInicio);
 		
 		dtFechaFin = new JDateChooser();
-		dtFechaFin.setBounds(57, 58, 95, 16);
+		dtFechaFin.setBounds(78, 100, 127, 20);
 		panelInferior.add(dtFechaFin);
 		
 		btnCargar = new JButton("Cargar");
 		btnCargar.setBorderPainted(false);
 		btnCargar.setBackground(UIManager.getColor("Button.shadow"));
-		btnCargar.setBorder(new LineBorder(new Color(160, 160, 160), 15));
 		btnCargar.setAutoscrolls(true);
-		btnCargar.setBounds(83, 95, 69, 18);
+		btnCargar.setBounds(127, 158, 78, 26);
 		panelInferior.add(btnCargar);
 		
 		lblReservaciones = new JLabel("Reservaciones:");
-		lblReservaciones.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblReservaciones.setBounds(241, 29, 95, 16);
+		lblReservaciones.setForeground(Color.BLACK);
+		lblReservaciones.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblReservaciones.setBounds(365, 60, 104, 16);
 		panelInferior.add(lblReservaciones);
 		
 		lblTotalHospedaje = new JLabel("0");
-		lblTotalHospedaje.setBounds(330, 29, 56, 16);
+		lblTotalHospedaje.setForeground(Color.BLACK);
+		lblTotalHospedaje.setBounds(469, 61, 56, 16);
 		panelInferior.add(lblTotalHospedaje);
 		
 		lblTotalReservaciones = new JLabel("Total Reservaciones:");
-		lblTotalReservaciones.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblTotalReservaciones.setBounds(241, 50, 132, 16);
+		lblTotalReservaciones.setForeground(Color.BLACK);
+		lblTotalReservaciones.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblTotalReservaciones.setBounds(365, 80, 141, 16);
 		panelInferior.add(lblTotalReservaciones);
 		
 		lblTotalAlimentos = new JLabel("Total Alimentos:");
-		lblTotalAlimentos.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblTotalAlimentos.setBounds(241, 70, 104, 16);
+		lblTotalAlimentos.setForeground(Color.BLACK);
+		lblTotalAlimentos.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblTotalAlimentos.setBounds(365, 100, 112, 16);
 		panelInferior.add(lblTotalAlimentos);
 		
 		lblTotal = new JLabel("Total:");
-		lblTotal.setFont(new Font("Tahoma", Font.BOLD, 11));
-		lblTotal.setBounds(241, 90, 56, 16);
+		lblTotal.setForeground(Color.BLACK);
+		lblTotal.setFont(new Font("Tahoma", Font.BOLD, 13));
+		lblTotal.setBounds(365, 120, 56, 16);
 		panelInferior.add(lblTotal);
 		
 		lblTotalReservas = new JLabel("$0.00");
-		lblTotalReservas.setBounds(366, 50, 56, 16);
+		lblTotalReservas.setForeground(Color.BLACK);
+		lblTotalReservas.setBounds(504, 80, 56, 16);
 		panelInferior.add(lblTotalReservas);
 		
 		lblTotalAli = new JLabel("$0.00");
-		lblTotalAli.setBounds(340, 70, 56, 16);
+		lblTotalAli.setForeground(Color.BLACK);
+		lblTotalAli.setBounds(473, 100, 56, 16);
 		panelInferior.add(lblTotalAli);
 		
 		lblTotalFinal = new JLabel("$0.00");
-		lblTotalFinal.setBounds(280, 90, 56, 16);
+		lblTotalFinal.setForeground(Color.BLACK);
+		lblTotalFinal.setFont(new Font("Tahoma", Font.PLAIN, 13));
+		lblTotalFinal.setBounds(407, 120, 56, 16);
 		panelInferior.add(lblTotalFinal);
 
 	}
@@ -248,6 +270,14 @@ public class PanelReportes extends JPanel {
 
 	public void setBtnCargar(JButton btnCargar) {
 		this.btnCargar = btnCargar;
+	}
+	
+	public DefaultTableModel getModeloClientes() {
+	    return modeloClientes;
+	}
+
+	public DefaultTableModel getModeloAlimentos() {
+	    return modeloAlimentos;
 	}
 	//holi
 }
