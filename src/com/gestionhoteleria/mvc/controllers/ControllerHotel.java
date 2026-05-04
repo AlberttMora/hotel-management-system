@@ -8,6 +8,9 @@ import com.gestionhoteleria.mvc.views.reservaciones.show.*;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
+
+import javax.swing.table.DefaultTableModel;
+
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.text.SimpleDateFormat;
@@ -164,20 +167,7 @@ public class ControllerHotel extends Functions {
 		create.getCbxHabitacion().addActionListener(e -> actualizarResumenCreate());
 		create.getDtFechaEntrada().addPropertyChangeListener("date", e -> actualizarResumenCreate());
 		create.getDtFechaSalida().addPropertyChangeListener("date", e -> actualizarResumenCreate());
-		create.getSpinnerPersonas().addKeyListener(new KeyListener() {
-			@Override
-			public void keyReleased(KeyEvent e) {
-				actualizarResumenCreate();
-			}
-
-			@Override
-			public void keyTyped(KeyEvent e) {
-			}
-
-			@Override
-			public void keyPressed(KeyEvent e) {
-			}
-		});
+		create.getSpinnerPersonas().addChangeListener(e -> actualizarResumenCreate());
 
 		// AlimentosReservacion
 		alimentosReservacion.getBtnAgregar().addActionListener(e -> agregarAlimento());
@@ -228,9 +218,6 @@ public class ControllerHotel extends Functions {
 		}
 		reservacionActiva = reservaciones.find(id);
 
-		alimentosReservacion.cargarDatos(reservacionActiva, categorias);//aqui xd
-		view.setContentPane(alimentosReservacion);
-
 		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 
 		resumenReservacion.setId(String.valueOf(reservacionActiva.getId()));
@@ -253,10 +240,10 @@ public class ControllerHotel extends Functions {
 
 		resumenReservacion.setPersonas(String.valueOf(personas));
 		resumenReservacion.setNoches(String.valueOf(noches));
-		resumenReservacion.setCostoNoche(String.valueOf(tarifa));
-		resumenReservacion.setTotalHospedaje(String.valueOf(totalHospedaje));
-		resumenReservacion.setTotalAlimentos(String.valueOf(totalAlimentos));
-		resumenReservacion.setTotalFinal(String.valueOf(totalHospedaje + totalAlimentos));
+		resumenReservacion.setCostoNoche(String.format("%.0f", tarifa));
+		resumenReservacion.setTotalHospedaje(String.format("%.0f", totalHospedaje));
+		resumenReservacion.setTotalAlimentos(String.format("%.0f", totalAlimentos));
+		resumenReservacion.setTotalFinal(String.format("%.0f", totalHospedaje + totalAlimentos));
 
 		resumenReservacion.getModeloTabla().setDataVector(reservacionActiva.getAlimentos().getData(),
 				reservacionActiva.getAlimentos().getColumns());
@@ -300,10 +287,10 @@ public class ControllerHotel extends Functions {
 	}
 
 	public void reportes() {
-		reportes.getTableClientes().setModel(new javax.swing.table.DefaultTableModel(reservaciones.topClientes(3),
+		reportes.getTableClientes().setModel(new DefaultTableModel(reservaciones.topClientes(3),
 				reservaciones.getColumnsClientes()));
 
-		reportes.getTableAlimentos().setModel(new javax.swing.table.DefaultTableModel(reservaciones.topAlimentos(3),
+		reportes.getTableAlimentos().setModel(new DefaultTableModel(reservaciones.topAlimentos(3),
 				reservaciones.getColumnsAlimentos()));
 
 		Date inicio = reportes.getDtFechaInicio().getDate();
@@ -483,8 +470,8 @@ public class ControllerHotel extends Functions {
 			double costoNoche = personas * h.getTarifa();
 			create.getLblCantidadDePersonas().setText("Cantidad de Personas: " + personas);
 			create.getLblCantidadDeNoches().setText("Cantidad de Noches: " + noches);
-			create.getLblCostoPorNoche().setText("Costo por Noche: " + costoNoche);
-			create.getLblCostoTotalHospedaje().setText("Costo Total Hospedaje: " + (costoNoche * noches));
+			create.getLblCostoPorNoche().setText(String.format("Costo por Noche: %.0f", costoNoche));
+			create.getLblCostoTotalHospedaje().setText(String.format("Costo Total Hospedaje: %.0f", costoNoche * noches));
 		}
 	}
 }

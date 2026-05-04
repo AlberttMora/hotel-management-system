@@ -81,7 +81,7 @@ public class AlimentosReservacion extends JPanel {
 		panelSuperior.add(panelDatos);
 
 		JPanel panelDatosInterior = new JPanel();
-		panelDatosInterior.setBounds(1, 1, 283, 357);
+		panelDatosInterior.setBounds(1, 1, 290, 357);
 		panelDatosInterior.setForeground(Color.BLACK);
 		panelDatosInterior.setLayout(new BoxLayout(panelDatosInterior, BoxLayout.Y_AXIS));
 		panelDatosInterior.setBorder(new EmptyBorder(25, 30, 25, 30));
@@ -313,8 +313,4 @@ public class AlimentosReservacion extends JPanel {
 		return btnCancelar;
 	}
 
-	public void cargarDatos(Reservacion reservacionActiva, ListaCategorias categorias) {
-		// TODO Auto-generated method stub
-		
-	}
 }

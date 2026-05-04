@@ -15,6 +15,7 @@ import java.awt.Font;
 import java.awt.SystemColor;
 import javax.swing.border.EmptyBorder;
 import javax.swing.JSpinner;
+import javax.swing.SpinnerNumberModel;
 
 public class Create extends JPanel {
 	private static final long serialVersionUID = 1L;
@@ -95,6 +96,7 @@ public class Create extends JPanel {
 		txtCliente.setColumns(10);
 		
 		spinnerPersonas = new JSpinner();
+		spinnerPersonas.setModel(new SpinnerNumberModel(new Integer(1), new Integer(1), null, new Integer(1)));
 		spinnerPersonas.setBounds(69, 196, 103, 22);
 		panel.add(spinnerPersonas);
 
@@ -260,8 +262,6 @@ public JSpinner getSpinnerPersonas() {
 	public void setTxtCliente(JTextField txtCliente) {
 		this.txtCliente = txtCliente;
 	}
-
-	
 
 	public JLabel getLblFechaEntrada_1() {
 		return lblFechaEntrada_1;
