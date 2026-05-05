@@ -113,6 +113,7 @@ public class ResumenReservacion extends JPanel {
 		panelDatosInterior.add(Box.createVerticalStrut(8));
 
 		lblTarifa = new JLabel("Tarifa por persona por noche: ");
+		lblTarifa.setPreferredSize(new Dimension(147, 16));
 		lblTarifa.setFont(new Font("Tahoma", Font.BOLD, 14));
 		lblTarifa.setAlignmentX(Component.LEFT_ALIGNMENT);
 		panelDatosInterior.add(lblTarifa);
