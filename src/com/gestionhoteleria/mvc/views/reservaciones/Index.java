@@ -68,7 +68,7 @@ public class Index extends JPanel {
 
 		modelo = new DefaultTableModel(
 			new Object[][] {},
-			new String[] { "ID", "Cliente", "Habitaci\u00f3n", "Entrada", "Salida", "Personas", "Noches" }
+			new String[] { "ID", "Cliente", "Habitacion", "Entrada", "Salida", "Personas", "Noches" }
 		);
 
 		table = new JTable(modelo);

@@ -77,7 +77,7 @@ public class ResumenReservacion extends JPanel {
 		panelDatosInterior.setLayout(new BoxLayout(panelDatosInterior, BoxLayout.Y_AXIS));
 		panelDatos.add(panelDatosInterior, BorderLayout.CENTER);
 
-		JLabel lblTituloDatos = new JLabel("Datos de la Reservación");
+		JLabel lblTituloDatos = new JLabel("Datos de la Reservacion");
 		lblTituloDatos.setFont(new Font("Tahoma", Font.BOLD, 18));
 		lblTituloDatos.setAlignmentX(Component.LEFT_ALIGNMENT);
 		panelDatosInterior.add(lblTituloDatos);
@@ -98,14 +98,14 @@ public class ResumenReservacion extends JPanel {
 
 		panelDatosInterior.add(Box.createVerticalStrut(8));
 
-		lblHabitacion = new JLabel("Habitación: ");
+		lblHabitacion = new JLabel("Habitacion: ");
 		lblHabitacion.setFont(new Font("Tahoma", Font.BOLD, 14));
 		lblHabitacion.setAlignmentX(Component.LEFT_ALIGNMENT);
 		panelDatosInterior.add(lblHabitacion);
 
 		panelDatosInterior.add(Box.createVerticalStrut(8));
 
-		lblCapacidad = new JLabel("Capacidad Máxima: ");
+		lblCapacidad = new JLabel("Capacidad Maxima: ");
 		lblCapacidad.setFont(new Font("Tahoma", Font.BOLD, 14));
 		lblCapacidad.setAlignmentX(Component.LEFT_ALIGNMENT);
 		panelDatosInterior.add(lblCapacidad);
@@ -237,7 +237,7 @@ public class ResumenReservacion extends JPanel {
 	}
 
 	public void setHabitacion(String val) {
-		lblHabitacion.setText("Habitación: " + val);
+		lblHabitacion.setText("Habitacion: " + val);
 	}
 
 	public void setCapacidad(String val) {

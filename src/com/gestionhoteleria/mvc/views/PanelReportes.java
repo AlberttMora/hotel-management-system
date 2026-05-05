@@ -279,5 +279,4 @@ public class PanelReportes extends JPanel {
 	public DefaultTableModel getModeloAlimentos() {
 	    return modeloAlimentos;
 	}
-	//holi
 }
