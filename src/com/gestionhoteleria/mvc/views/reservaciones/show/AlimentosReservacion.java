@@ -4,6 +4,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.UIManager;
 
 import java.awt.Component;
 import java.awt.FlowLayout;
@@ -60,12 +61,12 @@ public class AlimentosReservacion extends JPanel {
 	private JPanel panelEliminar;
 
 	public AlimentosReservacion() {
-		setBackground(Color.WHITE);
+		setBackground(UIManager.getColor("Panel.background"));
 		setLayout(null);
 
 		JPanel panelPrincipal = new JPanel();
 		panelPrincipal.setBounds(0, 0, 722, 496);
-		panelPrincipal.setBackground(Color.WHITE);
+		panelPrincipal.setBackground(UIManager.getColor("Panel.background"));
 		panelPrincipal.setBorder(new EmptyBorder(20, 30, 20, 30));
 		add(panelPrincipal);
 		panelPrincipal.setLayout(null);
@@ -77,15 +78,15 @@ public class AlimentosReservacion extends JPanel {
 
 		JPanel panelDatos = new JPanel();
 		panelDatos.setBorder(new LineBorder(new Color(180, 180, 180)));
-		panelDatos.setBackground(Color.WHITE);
+		panelDatos.setBackground(UIManager.getColor("Panel.background"));
 		panelSuperior.add(panelDatos);
 
 		JPanel panelDatosInterior = new JPanel();
 		panelDatosInterior.setBounds(1, 1, 290, 357);
-		panelDatosInterior.setForeground(Color.BLACK);
+		panelDatosInterior.setBackground(UIManager.getColor("Panel.background"));
 		panelDatosInterior.setLayout(new BoxLayout(panelDatosInterior, BoxLayout.Y_AXIS));
 		panelDatosInterior.setBorder(new EmptyBorder(25, 30, 25, 30));
-		panelDatosInterior.setBackground(Color.WHITE);
+		panelDatosInterior.setBackground(UIManager.getColor("Panel.background"));
 
 		JLabel lblTituloDatos = new JLabel("Datos de la Reservación");
 		lblTituloDatos.setForeground(Color.BLACK);
@@ -115,13 +116,13 @@ public class AlimentosReservacion extends JPanel {
 
 		JPanel panelGestion = new JPanel();
 		panelGestion.setBorder(new LineBorder(new Color(180, 180, 180)));
-		panelGestion.setBackground(Color.WHITE);
+		panelGestion.setBackground(UIManager.getColor("Panel.background"));
 		panelSuperior.add(panelGestion);
 		panelGestion.setLayout(null);
 
 		JPanel pnlForm = new JPanel(null);
 		pnlForm.setBounds(1, 1, 302, 240);
-		pnlForm.setBackground(Color.WHITE);
+		pnlForm.setBackground(UIManager.getColor("Panel.background"));
 		pnlForm.setPreferredSize(new Dimension(0, 240));
 
 		lblGestion = new JLabel("Gestionar Alimentos");
@@ -158,9 +159,9 @@ public class AlimentosReservacion extends JPanel {
 		pnlForm.add(lblSubtotalValor);
 
 		btnAgregar = new JButton("Agregar");
-		btnAgregar.setForeground(Color.BLACK);
+		btnAgregar.setForeground(UIManager.getColor("Button.foreground"));
 		btnAgregar.setBounds(155, 170, 110, 30);
-		btnAgregar.setBackground(new Color(220, 220, 220));
+		btnAgregar.setBackground(UIManager.getColor("Button.background"));
 		pnlForm.add(btnAgregar);
 
 		panelGestion.add(pnlForm);
@@ -182,10 +183,10 @@ public class AlimentosReservacion extends JPanel {
 		};
 		tableAlimentos = new JTable(modeloTabla);
 		tableAlimentos.setRowHeight(24);
-		tableAlimentos.setBackground(Color.WHITE);
-		tableAlimentos.setForeground(Color.BLACK);
-		tableAlimentos.getTableHeader().setBackground(new Color(200, 200, 200));
-		tableAlimentos.getTableHeader().setForeground(Color.BLACK);
+		tableAlimentos.setBackground(UIManager.getColor("Table.background"));
+		tableAlimentos.setForeground(UIManager.getColor("Table.foreground"));
+		tableAlimentos.getTableHeader().setBackground(UIManager.getColor("TableHeader.background"));
+		tableAlimentos.getTableHeader().setForeground(UIManager.getColor("TableHeader.foreground"));
 
 		scroll = new JScrollPane(tableAlimentos);
 		scroll.setForeground(Color.BLACK);
@@ -197,15 +198,15 @@ public class AlimentosReservacion extends JPanel {
 		panelEliminar.setBounds(1, 312, 302, 46);
 		panelEliminar.setOpaque(false);
 		btnEliminar = new JButton("Eliminar");
-		btnEliminar.setForeground(Color.BLACK);
+		btnEliminar.setForeground(UIManager.getColor("Button.foreground"));
 		btnEliminar.setPreferredSize(new Dimension(110, 30));
-		btnEliminar.setBackground(new Color(220, 220, 220));
+		btnEliminar.setBackground(UIManager.getColor("Button.background"));
 		panelEliminar.add(btnEliminar);
 		panelGestion.add(panelEliminar);
 
 		JPanel panelSouth = new JPanel();
 		panelSouth.setBounds(30, 399, 636, 77);
-		panelSouth.setBackground(Color.WHITE);
+		panelSouth.setBackground(UIManager.getColor("Panel.background"));
 		panelSouth.setBorder(
 				new TitledBorder(null, "", TitledBorder.LEADING, TitledBorder.TOP, null, null));
 		panelPrincipal.add(panelSouth);
@@ -223,15 +224,15 @@ public class AlimentosReservacion extends JPanel {
 		panelBotones.setOpaque(false);
 
 		btnGuardar = new JButton("Guardar");
-		btnGuardar.setForeground(Color.BLACK);
+		btnGuardar.setForeground(UIManager.getColor("Button.foreground"));
 		btnGuardar.setPreferredSize(new Dimension(120, 35));
-		btnGuardar.setBackground(new Color(220, 220, 220));
+		btnGuardar.setBackground(UIManager.getColor("Button.background"));
 		panelBotones.add(btnGuardar);
 
 		btnCancelar = new JButton("Cancelar");
-		btnCancelar.setForeground(Color.BLACK);
+		btnCancelar.setForeground(UIManager.getColor("Button.foreground"));
 		btnCancelar.setPreferredSize(new Dimension(120, 35));
-		btnCancelar.setBackground(new Color(220, 220, 220));
+		btnCancelar.setBackground(UIManager.getColor("Button.background"));
 		panelBotones.add(btnCancelar);
 
 		panelSouth.add(panelBotones);

@@ -6,6 +6,7 @@ import java.awt.Dimension;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JTable;
+import javax.swing.UIManager;
 import javax.swing.JScrollPane;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -49,29 +50,29 @@ public class ResumenReservacion extends JPanel {
 	 * Create the panel.
 	 */
 	public ResumenReservacion() {
-		setBackground(Color.WHITE);
+		setBackground(UIManager.getColor("Panel.background"));
 		setLayout(new BorderLayout(0, 0));
 
 		JPanel panelPrincipal = new JPanel();
-		panelPrincipal.setBackground(Color.WHITE);
+		panelPrincipal.setBackground(UIManager.getColor("Panel.background"));
 		panelPrincipal.setBorder(new EmptyBorder(20, 30, 20, 30));
 		panelPrincipal.setLayout(new BorderLayout(0, 20));
 		add(panelPrincipal, BorderLayout.CENTER);
 
 		JPanel panelSuperior = new JPanel();
-		panelSuperior.setBackground(Color.WHITE);
+		panelSuperior.setBackground(UIManager.getColor("Panel.background"));
 		panelSuperior.setLayout(new GridLayout(1, 2, 30, 0));
 		panelSuperior.setPreferredSize(new Dimension(0, 350));
 		panelPrincipal.add(panelSuperior, BorderLayout.NORTH);
 
 		JPanel panelDatos = new JPanel();
-		panelDatos.setBackground(Color.WHITE);
+		panelDatos.setBackground(UIManager.getColor("Panel.background"));
 		panelDatos.setBorder(new LineBorder(new Color(180, 180, 180)));
 		panelDatos.setLayout(new BorderLayout(0, 0));
 		panelSuperior.add(panelDatos);
 
 		JPanel panelDatosInterior = new JPanel();
-		panelDatosInterior.setBackground(Color.WHITE);
+		panelDatosInterior.setBackground(UIManager.getColor("Panel.background"));
 		panelDatosInterior.setBorder(new EmptyBorder(25, 30, 25, 30));
 		panelDatosInterior.setLayout(new BoxLayout(panelDatosInterior, BoxLayout.Y_AXIS));
 		panelDatos.add(panelDatosInterior, BorderLayout.CENTER);
@@ -132,7 +133,7 @@ public class ResumenReservacion extends JPanel {
 
 		// Botón Editar
 		JPanel panelBtnEditar = new JPanel();
-		panelBtnEditar.setBackground(Color.WHITE);
+		panelBtnEditar.setBackground(UIManager.getColor("Panel.background"));
 		panelBtnEditar.setLayout(new FlowLayout(FlowLayout.LEFT));
 		panelDatos.add(panelBtnEditar, BorderLayout.SOUTH);
 
@@ -141,14 +142,14 @@ public class ResumenReservacion extends JPanel {
 		panelBtnEditar.add(btnEditar);
 		
 		JPanel panelAlimentos = new JPanel();
-		panelAlimentos.setBackground(Color.WHITE);
+		panelAlimentos.setBackground(UIManager.getColor("Panel.background"));
 		panelAlimentos.setBorder(new LineBorder(new Color(180, 180, 180)));
 		panelAlimentos.setLayout(new BorderLayout(0, 0));
 		panelSuperior.add(panelAlimentos);
 
 		// Título Alimentos
 		JPanel panelTituloAlimentos = new JPanel();
-		panelTituloAlimentos.setBackground(Color.WHITE);
+		panelTituloAlimentos.setBackground(UIManager.getColor("Panel.background"));
 		panelTituloAlimentos.setBorder(new EmptyBorder(15, 20, 5, 20));
 		panelTituloAlimentos.setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
 		panelAlimentos.add(panelTituloAlimentos, BorderLayout.NORTH);
@@ -159,7 +160,7 @@ public class ResumenReservacion extends JPanel {
 
 		// Tabla
 		JPanel panelTabla = new JPanel();
-		panelTabla.setBackground(Color.WHITE);
+		panelTabla.setBackground(UIManager.getColor("Panel.background"));
 		panelTabla.setBorder(new EmptyBorder(5, 20, 10, 20));
 		panelTabla.setLayout(new BorderLayout(0, 0));
 		panelAlimentos.add(panelTabla, BorderLayout.CENTER);
@@ -175,7 +176,7 @@ public class ResumenReservacion extends JPanel {
 
 		// Botón Alimentos
 		JPanel panelBtnAlimentos = new JPanel();
-		panelBtnAlimentos.setBackground(Color.WHITE);
+		panelBtnAlimentos.setBackground(UIManager.getColor("Panel.background"));
 		panelBtnAlimentos.setLayout(new FlowLayout(FlowLayout.CENTER));
 		panelAlimentos.add(panelBtnAlimentos, BorderLayout.SOUTH);
 
@@ -184,7 +185,7 @@ public class ResumenReservacion extends JPanel {
 		panelBtnAlimentos.add(btnAlimentos);
 
 		JPanel panelResumen = new JPanel();
-		panelResumen.setBackground(Color.WHITE);
+		panelResumen.setBackground(UIManager.getColor("Panel.background"));
 		panelResumen.setBorder(new CompoundBorder(new EmptyBorder(0, 0, 0, 0),
 				new CompoundBorder(new LineBorder(new Color(180, 180, 180)), new EmptyBorder(20, 25, 20, 25))));
 		panelResumen.setLayout(new BoxLayout(panelResumen, BoxLayout.Y_AXIS));

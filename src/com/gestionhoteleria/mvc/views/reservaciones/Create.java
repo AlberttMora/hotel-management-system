@@ -13,7 +13,6 @@ import javax.swing.JTextField;
 import javax.swing.JButton;
 import java.awt.Font;
 import java.awt.SystemColor;
-import javax.swing.border.EmptyBorder;
 import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 
@@ -48,7 +47,7 @@ public class Create extends JPanel {
 	private JSpinner spinnerPersonas;
 
 	public Create() {
-		setBackground(UIManager.getColor("Button.disabledShadow"));
+		setBackground(UIManager.getColor("Panel.background"));
 		setLayout(null);
 
 		panel = new JPanel();
@@ -118,9 +117,9 @@ public class Create extends JPanel {
 
 		panelFinalizarReservacion = new JPanel();
 		panelFinalizarReservacion.setForeground(SystemColor.textHighlightText);
-		panelFinalizarReservacion.setBackground(new Color(255, 255, 255));
+		panelFinalizarReservacion.setBackground(UIManager.getColor("Panel.background"));		
 		panelFinalizarReservacion.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Finalizar Reservacion",
-				TitledBorder.LEFT, TitledBorder.BELOW_TOP, null, new Color(0, 0, 0)));
+		TitledBorder.LEFT, TitledBorder.BELOW_TOP, null, new Color(0, 0, 0)));
 		panelFinalizarReservacion.setBounds(43, 292, 654, 205);
 		add(panelFinalizarReservacion);
 		panelFinalizarReservacion.setLayout(null);

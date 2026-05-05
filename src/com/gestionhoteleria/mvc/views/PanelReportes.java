@@ -48,11 +48,11 @@ public class PanelReportes extends JPanel {
 	 * Create the panel.
 	 */
 	public PanelReportes() {
-		setBackground(Color.WHITE);
+		setBackground(UIManager.getColor("Panel.background"));		
 		setLayout(null);
 		
 		pnlClientes = new JPanel();
-		pnlClientes.setBackground(Color.WHITE);
+		pnlClientes.setBackground(UIManager.getColor("Panel.background"));
 		pnlClientes.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Clientes Frecuentes", TitledBorder.CENTER, TitledBorder.BELOW_TOP, null, new Color(0, 0, 0)));
 		pnlClientes.setBounds(27, 13, 327, 242);
 		add(pnlClientes);
@@ -67,7 +67,7 @@ public class PanelReportes extends JPanel {
 		
 		pnlAlimentos = new JPanel();
 		pnlAlimentos.setFont(new Font("Arial Rounded MT Bold", Font.PLAIN, 13));
-		pnlAlimentos.setBackground(Color.WHITE);
+		pnlAlimentos.setBackground(UIManager.getColor("Panel.background"));
 		pnlAlimentos.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Alimentos Mas Consumidos", TitledBorder.CENTER, TitledBorder.BELOW_TOP, null, new Color(0, 0, 0)));
 		pnlAlimentos.setBounds(377, 13, 327, 242);
 		add(pnlAlimentos);
@@ -86,7 +86,7 @@ public class PanelReportes extends JPanel {
 		tableAlimentos.setModel(modeloAlimentos);
 		
 		panelInferior = new JPanel();
-		panelInferior.setBackground(SystemColor.text);
+		panelInferior.setBackground(UIManager.getColor("Panel.background"));
 		panelInferior.setFont(new Font("Arial", Font.BOLD, 17));
 		panelInferior.setForeground(new Color(0, 0, 0));
 		panelInferior.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Ventas Totales", TitledBorder.LEADING, TitledBorder.BELOW_TOP, null, new Color(0, 0, 0)));
