@@ -52,7 +52,8 @@ public class Create extends JPanel {
 
 		panel = new JPanel();
 		panel.setBackground(UIManager.getColor("Button.highlight"));
-		panel.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Datos de la Reservacion", TitledBorder.CENTER, TitledBorder.BELOW_TOP, null, SystemColor.text));
+		panel.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Datos de la Reservacion",
+				TitledBorder.CENTER, TitledBorder.BELOW_TOP, null, SystemColor.text));
 		panel.setBounds(43, 13, 365, 260);
 		add(panel);
 		panel.setLayout(null);
@@ -93,7 +94,7 @@ public class Create extends JPanel {
 		txtCliente.setBounds(57, 168, 115, 22);
 		panel.add(txtCliente);
 		txtCliente.setColumns(10);
-		
+
 		spinnerPersonas = new JSpinner();
 		spinnerPersonas.setModel(new SpinnerNumberModel(new Integer(1), new Integer(1), null, new Integer(1)));
 		spinnerPersonas.setBounds(69, 196, 103, 22);
@@ -117,9 +118,9 @@ public class Create extends JPanel {
 
 		panelFinalizarReservacion = new JPanel();
 		panelFinalizarReservacion.setForeground(SystemColor.textHighlightText);
-		panelFinalizarReservacion.setBackground(UIManager.getColor("Panel.background"));		
-		panelFinalizarReservacion.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"), "Finalizar Reservacion",
-		TitledBorder.LEFT, TitledBorder.BELOW_TOP, null, new Color(0, 0, 0)));
+		panelFinalizarReservacion.setBackground(UIManager.getColor("Panel.background"));
+		panelFinalizarReservacion.setBorder(new TitledBorder(UIManager.getBorder("TitledBorder.border"),
+				"Finalizar Reservacion", TitledBorder.LEFT, TitledBorder.BELOW_TOP, null, new Color(0, 0, 0)));
 		panelFinalizarReservacion.setBounds(43, 292, 654, 205);
 		add(panelFinalizarReservacion);
 		panelFinalizarReservacion.setLayout(null);
@@ -232,8 +233,8 @@ public class Create extends JPanel {
 	public JLabel getLblFechaEntrada() {
 		return lblFechaEntrada;
 	}
-	
-public JSpinner getSpinnerPersonas() {
+
+	public JSpinner getSpinnerPersonas() {
 		return spinnerPersonas;
 	}
 
@@ -241,7 +242,7 @@ public JSpinner getSpinnerPersonas() {
 		this.spinnerPersonas = spinnerPersonas;
 	}
 
-	//s
+	// s
 	public void setLblFechaEntrada(JLabel lblFechaEntrada) {
 		this.lblFechaEntrada = lblFechaEntrada;
 	}
@@ -306,7 +307,6 @@ public JSpinner getSpinnerPersonas() {
 		return lblCapacidadR;
 	}
 
-//jaja
 	public void setLblCapacidadR(JLabel lblCapacidadR) {
 		this.lblCapacidadR = lblCapacidadR;
 	}
@@ -318,28 +318,28 @@ public JSpinner getSpinnerPersonas() {
 	public void setLblTarifaR(JLabel lblTarifaR) {
 		this.lblTarifaR = lblTarifaR;
 	}
-	
+
 	public JLabel getLblDisponible() {
-	    return lblDisponible;
+		return lblDisponible;
 	}
 
 	public JLabel getLblCapacidad() {
-	    return lblCapacidad;
+		return lblCapacidad;
 	}
 
 	public JLabel getLblCantidadDePersonas() {
-	    return lblCantidadDePersonas;
+		return lblCantidadDePersonas;
 	}
 
 	public JLabel getLblCantidadDeNoches() {
-	    return lblCantidadDeNoches;
+		return lblCantidadDeNoches;
 	}
 
 	public JLabel getLblCostoPorNoche() {
-	    return lblCostoPorNoche;
+		return lblCostoPorNoche;
 	}
 
 	public JLabel getLblCostoTotalHospedaje() {
-	    return lblCostoTotalHospedaje;
+		return lblCostoTotalHospedaje;
 	}
 }

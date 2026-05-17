@@ -104,6 +104,7 @@ public class ViewPrincipal extends JFrame {
 	public void setBtnReportes(JButton btnReportes) {
 		this.btnReportes = btnReportes;
 	}
+	
 	// metodos para poder cambiar los jpanel y cambiar el titulo del encabezado 
     public void setContenido(JPanel panelRecibido, String textoTitulo) {
         lblTituloSeccion.setText(" " + textoTitulo); //titulo
@@ -114,7 +115,7 @@ public class ViewPrincipal extends JFrame {
         pnlContenido.revalidate(); 
         pnlContenido.repaint();
     }
- //los tqm, buenas noches
+    
     public void mostrarMensaje(String mensaje) {
         JOptionPane.showMessageDialog(this, mensaje, "Hotel la Cricka", JOptionPane.INFORMATION_MESSAGE);
     }
